@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-12T12:32:39.410Z"
+    "updated_at": "2026-12-12T12:32:47.524Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "specification",
+    "phase": "planning",
     "status": "active",
-    "active_task": "SPEC-1",
+    "active_task": null,
     "blocker": null,
-    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+    "next_action": "Create requirement-linked implementation tasks with executable gates, then run genesis plan check."
   },
   "commands": {},
   "workflow": {
@@ -83,7 +83,7 @@
       "id": "SPEC-1",
       "type": "specification",
       "path": "SPEC.md",
-      "status": "checked",
+      "status": "approved",
       "requirements": [
         "AC-1",
         "AC-10",
@@ -123,7 +123,12 @@
         "NFR-8"
       ],
       "source_hash": "4d1578c320298d145e00e68d5a27fc60dfb0f651e6c15e6eb9f87092a17f123c",
-      "approval": null
+      "approval": {
+        "human": "Soham",
+        "reason": "Approved after adding static UPI QR display and WhatsApp bill sharing; pilot town and Marathi dialect deferred to Phase 0.",
+        "at": "2026-12-12T12:32:47.483Z",
+        "source_hash": "4d1578c320298d145e00e68d5a27fc60dfb0f651e6c15e6eb9f87092a17f123c"
+      }
     }
   ],
   "assumptions": [],
@@ -195,7 +200,7 @@
     {
       "id": "SPEC-1",
       "outcome": "Produce an approved, implementation-ready product specification",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -208,8 +213,13 @@
           "id": "independent-review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "pass",
+          "evidence": {
+            "human": "Soham",
+            "reason": "Approved after adding static UPI QR display and WhatsApp bill sharing; pilot town and Marathi dialect deferred to Phase 0.",
+            "source_hash": "6ee3c8f02dde204ad9cfd5492e76adf8fcdc100d80c0cdac11410eca48d5b905",
+            "observed_at": "2026-12-12T12:32:47.483Z"
+          },
           "kind": "review"
         }
       ],
@@ -219,7 +229,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T12:22:57.389Z",
-      "updated_at": "2026-12-12T12:32:39.410Z"
+      "updated_at": "2026-12-12T12:32:47.483Z"
     }
   ],
   "learning_proposals": [],
