@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "AIDukaandar",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "Build AI Dukaandar: a voice-first billing and business-books app for Marathi- and Hindi-speaking kirana shopkeepers. The shopkeeper speaks the items, the app computes a deterministic bill from their own price book, they confirm by voice, and they can ask for a daily sales, expense and profit summary.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-12T12:22:57.387Z",
+    "updated_at": "2026-12-12T12:25:02.699Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "specification",
+    "status": "active",
+    "active_task": "SPEC-1",
+    "blocker": null,
+    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-12-12T12:22:57.389Z",
+    "spec_check": {
+      "at": "2026-12-12T12:24:54.365Z",
+      "source_hash": "2d3287d95cfa0f7549977855c596f1bbf73e16a503e1d49f685d39495661bcfc",
+      "requirements": [
+        "AC-1",
+        "AC-10",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8"
+      ]
+    },
+    "plan_check": null,
+    "plan_approval": null
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "checked",
+      "requirements": [
+        "AC-1",
+        "AC-10",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8"
+      ],
+      "source_hash": "2d3287d95cfa0f7549977855c596f1bbf73e16a503e1d49f685d39495661bcfc",
+      "approval": null
+    }
+  ],
+  "assumptions": [],
+  "invariants": [],
+  "decisions": [
+    {
+      "id": "DECISION-db52b584",
+      "title": "Deterministic pricing engine",
+      "text": "The LLM extracts intent and entities only; the catalog resolver and pricing engine compute all prices, line totals, and bill totals in code. The model never sees prices and must never emit money values.",
+      "status": "accepted",
+      "source": "docs/plan.md",
+      "recorded_at": "2026-12-12T12:24:16.297Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-500553ef",
+      "title": "Integer paise money representation",
+      "text": "All money is stored and computed as integer paise with integer arithmetic and half-up rounding. Floating point is forbidden on money paths.",
+      "status": "accepted",
+      "source": "docs/spec.md",
+      "recorded_at": "2026-12-12T12:24:16.532Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-8bbc6528",
+      "title": "Three kirana pricing modes",
+      "text": "Items are priced as loose_rate (shop-set rate per kg, litre, or piece with no MRP), packed_mrp (sell price defaults to printed MRP and above-MRP sales warn), or packed_shop_price (shop price at or below MRP).",
+      "status": "accepted",
+      "source": "docs/spec.md",
+      "recorded_at": "2026-12-12T12:24:16.763Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-14c1e228",
+      "title": "No GST in v1",
+      "text": "v1 issues a plain bill or estimate, not a statutory tax invoice. GST, HSN, and a tax profile are excluded from the MVP and may return later as an opt-in toggle reviewed by a CA.",
+      "status": "accepted",
+      "source": "docs/plan.md",
+      "recorded_at": "2026-12-12T12:24:16.998Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-23ead79d",
+      "title": "Android push-to-talk channel",
+      "text": "The only v1 channel is an Android app with one press-and-hold push-to-talk button. Wake word and phone or IVR channels are excluded.",
+      "status": "accepted",
+      "source": "docs/plan.md",
+      "recorded_at": "2026-12-12T12:24:17.233Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-1851e178",
+      "title": "Free self-use with no subscription",
+      "text": "The MVP is free for the solo builder's own shop use. Subscriptions, payments, and plan management are future scope and must not be built in v1.",
+      "status": "accepted",
+      "source": "docs/plan.md",
+      "recorded_at": "2026-12-12T12:24:17.469Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "knowledge": [],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null,
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T12:22:57.389Z",
+      "updated_at": "2026-12-12T12:24:54.366Z"
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [],
+  "attempts": [],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-12-12T12:25:02.581Z",
+    "revision": {
+      "commit": "a9da73829a8ad7dfc4c53f08f319460a22d56837",
+      "dirty": true,
+      "source_hash": "a04163d797fd7978d6f9138f4faedb11fc5b61180150c3641fe10beb45a9189b"
+    },
+    "active_task": "SPEC-1",
+    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+  },
+  "legacy": null
+}
