@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-12T12:25:02.699Z"
+    "updated_at": "2026-12-12T12:32:39.410Z"
   },
   "policy": {
     "ponytail": "full",
@@ -34,11 +34,13 @@
     "type": "new-product",
     "started_at": "2026-12-12T12:22:57.389Z",
     "spec_check": {
-      "at": "2026-12-12T12:24:54.365Z",
-      "source_hash": "2d3287d95cfa0f7549977855c596f1bbf73e16a503e1d49f685d39495661bcfc",
+      "at": "2026-12-12T12:32:39.409Z",
+      "source_hash": "4d1578c320298d145e00e68d5a27fc60dfb0f651e6c15e6eb9f87092a17f123c",
       "requirements": [
         "AC-1",
         "AC-10",
+        "AC-11",
+        "AC-12",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -53,6 +55,8 @@
         "FR-12",
         "FR-13",
         "FR-14",
+        "FR-15",
+        "FR-16",
         "FR-2",
         "FR-3",
         "FR-4",
@@ -83,6 +87,8 @@
       "requirements": [
         "AC-1",
         "AC-10",
+        "AC-11",
+        "AC-12",
         "AC-2",
         "AC-3",
         "AC-4",
@@ -97,6 +103,8 @@
         "FR-12",
         "FR-13",
         "FR-14",
+        "FR-15",
+        "FR-16",
         "FR-2",
         "FR-3",
         "FR-4",
@@ -114,7 +122,7 @@
         "NFR-7",
         "NFR-8"
       ],
-      "source_hash": "2d3287d95cfa0f7549977855c596f1bbf73e16a503e1d49f685d39495661bcfc",
+      "source_hash": "4d1578c320298d145e00e68d5a27fc60dfb0f651e6c15e6eb9f87092a17f123c",
       "approval": null
     }
   ],
@@ -211,7 +219,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T12:22:57.389Z",
-      "updated_at": "2026-12-12T12:24:54.366Z"
+      "updated_at": "2026-12-12T12:32:39.410Z"
     }
   ],
   "learning_proposals": [],

@@ -33,6 +33,8 @@ Existing POS apps are too complex and English-first for a shopkeeper with a budg
 - FR-12: Billing works with no network through a keypad, draft bills survive a crash, and queued bills sync exactly once when the network returns.
 - FR-13: The app understands and replies in Marathi or Hindi per utterance and allows switching language mid-conversation.
 - FR-14: The app provides phone OTP sign-in, language choice, shop name, and a device PIN; a limited counter role can bill but cannot change prices or settings.
+- FR-15: The shopkeeper can show a static UPI QR for the shop at checkout so the customer can pay from their own UPI app; the app does not process, confirm, or reconcile the payment automatically.
+- FR-16: The shopkeeper can share a committed bill as a WhatsApp message; the message contains the shop name, bill number, date, each line, and the exact total, and makes no claim that payment was confirmed.
 
 ## Non-functional requirements
 
@@ -56,11 +58,12 @@ Existing POS apps are too complex and English-first for a shopkeeper with a budg
 - Languages are limited to Marathi and Hindi with English loanwords for a Maharashtra pilot.
 - India data residency and DPDP Act 2023 obligations apply from the first pilot bill.
 - Vendor details, schema, APIs, and testing decisions are in `docs/spec.md`; research and phase sequencing are in `docs/plan.md`.
+- No card data and no payment-gateway integration: UPI is a static QR scanned in the customer's own app, and no payment is auto-confirmed or reconciled.
 
 ## Non-goals
 
 - GST invoices, GST return filing, e-invoicing, and a `tax_profile`; all are future scope.
-- Subscriptions, plan management, payment collection, and any billing to the shopkeeper.
+- Subscriptions, plan management, payment-gateway integration, automatic payment confirmation, and any billing to the shopkeeper. (Static UPI QR display and WhatsApp bill sharing are in scope.)
 - Phone call or IVR channel; v1 is the Android app plus push-to-talk only.
 - Multi-store or chain management; one shop per device.
 - Inventory forecasting, purchase-order automation, and promised stock accuracy.
@@ -81,6 +84,8 @@ Existing POS apps are too complex and English-first for a shopkeeper with a budg
 - AC-8: A 100-bill session on an Android 8, 2 GB device completes with ≥ 99.5% crash-free sessions and an APK of 30 MB or less.
 - AC-9: The same 10-item basket spoken in Marathi, in Hindi, and in mixed Marathi–Hindi–English produces the same bill total.
 - AC-10: Every generated bill is labelled a bill or estimate and contains no GSTIN, HSN, or tax breakup fields.
+- AC-11: Opening the UPI QR shows the shop's configured static QR, and no card, gateway, or automatic payment-confirmation flow is invoked.
+- AC-12: Sharing a committed bill on WhatsApp produces a message containing the shop name, bill number, date, every line, and the exact integer-paise total.
 
 ## Risks
 
@@ -96,5 +101,4 @@ Existing POS apps are too complex and English-first for a shopkeeper with a budg
 
 ## Open questions
 
-- Which Maharashtra town hosts the first 20 shops? The answer sets the Marathi dialect (Varhadi or Vidarbha, Ahirani or Khandeshi, standard Pune, or Kolhapuri) and therefore the Phase 0 golden dataset. This is the only unresolved product question.
-- Are static UPI QR display and WhatsApp bill share in v1? This specification defers both; the plan lists them as optional or later.
+- Which Maharashtra town hosts the first 20 shops? The builder lives in a tier-3 city and has not chosen yet; the answer sets the Marathi dialect (Varhadi/Vidarbha, Ahirani/Khandesh, standard Pune, or Kolhapuri) and the Phase 0 golden dataset. Deferred to Phase 0 field research.
