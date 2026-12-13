@@ -6,7 +6,7 @@
 - phase/status: planning/active
 - active task: none
 - blocker: none
-- next action: Create requirement-linked implementation tasks with executable gates, then run genesis plan check.
+- next action: Finish defining requirement-linked tasks, then run genesis plan check.
 - phase instruction: Create requirement-linked implementation tasks with executable gates. Do not write product implementation code.
 
 ## Resume
@@ -17,10 +17,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: f857a398d8b222647f49402e2551ac2927e18f6848fda2eee8ce65b17cef3f5e. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-1851e178: Free self-use with no subscription
-- DECISION-23ead79d: Android push-to-talk channel
-- DECISION-14c1e228: No GST in v1
+Context fingerprint: a43c29dfa60532b90820593d2e233c554aa273b15c91e083d36a9fd99f7fe517. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-e2dcc437: Model review for medium-risk tasks
+- DECISION-4e819936: Mini evidence set before the walking skeleton
+- DECISION-23e362f7: Single on-device pricing engine
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

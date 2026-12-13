@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-12T12:36:10.262Z"
+    "updated_at": "2026-12-13T14:12:38.915Z"
   },
   "policy": {
     "ponytail": "full",
@@ -27,7 +27,7 @@
     "status": "active",
     "active_task": null,
     "blocker": null,
-    "next_action": "Create requirement-linked implementation tasks with executable gates, then run genesis plan check."
+    "next_action": "Finish defining requirement-linked tasks, then run genesis plan check."
   },
   "commands": {},
   "workflow": {
@@ -75,7 +75,10 @@
         "NFR-8"
       ]
     },
-    "plan_check": null,
+    "plan_check": {
+      "at": "2026-12-13T14:12:38.914Z",
+      "source_hash": "b3b98d6a7ca015e9ee7b8393c20bd04bb06f36ca1b081a6916d6d562c860762c"
+    },
     "plan_approval": null
   },
   "artifacts": [
@@ -193,6 +196,36 @@
       "recorded_at": "2026-12-12T12:24:17.469Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-23e362f7",
+      "title": "Single on-device pricing engine",
+      "text": "The Flutter app computes all prices, line totals, bill totals and day-close arithmetic in integer paise. The gateway returns transcripts and entities only, and persists and syncs data. The catalog resolver and pricing engine move from the gateway to the app, amending docs/spec.md 5.1 and 5.4. Reason: offline billing is mandatory (FR-12) and one money engine removes duplicate arithmetic.",
+      "status": "accepted",
+      "source": "docs/spec.md 5.1, 5.4; FR-12",
+      "recorded_at": "2026-12-13T14:12:01.508Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-4e819936",
+      "title": "Mini evidence set before the walking skeleton",
+      "text": "Before slice 1, record 20 golden bills, about 50 consented Marathi and Hindi utterances and a baseline accuracy report. The full 500-utterance G0 dataset moves to the pilot phase.",
+      "status": "accepted",
+      "source": "docs/plan.md 6.2, 7 Phase 0",
+      "recorded_at": "2026-12-13T14:12:01.825Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-e2dcc437",
+      "title": "Model review for medium-risk tasks",
+      "text": "Medium-risk tasks are cleared by a separate-session model review (--review model); high and critical risks require human approval. The builder never reviews their own work.",
+      "status": "accepted",
+      "source": "genesis skill; KICKOFF.md",
+      "recorded_at": "2026-12-13T14:12:02.131Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [],
@@ -230,6 +263,868 @@
       "limitations": [],
       "created_at": "2026-12-12T12:22:57.389Z",
       "updated_at": "2026-12-12T12:32:47.483Z"
+    },
+    {
+      "id": "T0",
+      "outcome": "A consented mini evidence set exists: 20 golden bills with hand-computed paise totals, about 50 Marathi and Hindi utterances, and a baseline accuracy report.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "eval/cases/golden",
+        "eval/cases/audio",
+        "eval/tests",
+        "eval/baseline.md",
+        "eval/consent.md"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "NFR-2",
+        "AC-1"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "evidence",
+          "kind": "command",
+          "command": "uv run --with pytest pytest eval/tests/test_evidence.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:31.170Z",
+      "updated_at": "2026-12-13T14:12:31.171Z"
+    },
+    {
+      "id": "T1",
+      "outcome": "Flutter app and FastAPI gateway build in CI; one Dart money engine is bound to shared paise fixtures; the NLU schema rejects any price, total or profit field.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "pubspec.yaml",
+        "analysis_options.yaml",
+        ".github/workflows/ci.yml",
+        "lib/core/money.dart",
+        "lib/core/pricing.dart",
+        "lib/core/units.dart",
+        "contracts/pricing_cases.json",
+        "contracts/nlu_result.schema.json",
+        "gateway/pyproject.toml",
+        "gateway/app/nlu/schema.py",
+        "test/core",
+        "gateway/tests/test_contracts.py"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "FR-2",
+        "AC-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "money",
+          "kind": "command",
+          "command": "flutter test test/core",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "schema",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_contracts.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:31.506Z",
+      "updated_at": "2026-12-13T14:12:31.507Z"
+    },
+    {
+      "id": "T2",
+      "outcome": "Hold-to-talk reaches the gateway, returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "lib/voice",
+        "lib/ui/voice_screen.dart",
+        "lib/catalog",
+        "gateway/app/main.py",
+        "gateway/app/voice",
+        "gateway/app/api/voice_ws.py",
+        "gateway/app/nlu/parser.py",
+        "eval/cases/skeleton_20.json",
+        "test/voice",
+        "test/eval/skeleton_20_test.dart",
+        "gateway/tests/test_parser_golden.py"
+      ],
+      "dependencies": [
+        "T1"
+      ],
+      "requirements": [
+        "FR-1",
+        "FR-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "pipeline",
+          "kind": "command",
+          "command": "flutter test test/eval/skeleton_20_test.dart",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "parser",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_parser_golden.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:31.837Z",
+      "updated_at": "2026-12-13T14:12:31.838Z"
+    },
+    {
+      "id": "T3",
+      "outcome": "Onboarding saves shop name and language, seeds 20 starter items and adds, edits or deactivates items and aliases in all three pricing modes with an above-MRP warning.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "gateway/app/api/items.py",
+        "gateway/app/db/migrations/001_items.sql",
+        "gateway/app/catalog/repository.py",
+        "lib/catalog",
+        "lib/data/item_store.dart",
+        "lib/ui/onboarding",
+        "lib/ui/price_book_screen.dart",
+        "test/catalog",
+        "gateway/tests/test_catalog.py"
+      ],
+      "dependencies": [
+        "T1",
+        "T2"
+      ],
+      "requirements": [
+        "FR-3",
+        "FR-4",
+        "FR-14",
+        "NFR-3",
+        "AC-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "catalog",
+          "kind": "command",
+          "command": "flutter test test/catalog",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "items",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_catalog.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:32.145Z",
+      "updated_at": "2026-12-13T14:12:32.146Z"
+    },
+    {
+      "id": "T4",
+      "outcome": "The app reads back lines and total, commits on haan or sahi hai, corrects on nahi or galat, repeats once on silence, and stores immutable, date-listed bills labelled bill or estimate with no GST fields.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "lib/billing",
+        "lib/ui/bill_review.dart",
+        "lib/ui/bill_history.dart",
+        "lib/ui/bill_detail.dart",
+        "gateway/app/api/bills.py",
+        "gateway/app/billing",
+        "gateway/app/db/migrations/002_bills.sql",
+        "test/billing",
+        "gateway/tests/test_billing.py"
+      ],
+      "dependencies": [
+        "T3"
+      ],
+      "requirements": [
+        "FR-5",
+        "FR-8",
+        "AC-10"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "billing",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_billing.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "app",
+          "kind": "command",
+          "command": "flutter test test/billing",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:32.449Z",
+      "updated_at": "2026-12-13T14:12:32.450Z"
+    },
+    {
+      "id": "T5",
+      "outcome": "Quantity change, remove-last and cancel recompute the draft; a 30-second undo voids with an audit entry; later voids require a reason; no delete path exists.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "lib/billing/draft.dart",
+        "lib/ui/bill_detail.dart",
+        "gateway/app/billing",
+        "gateway/app/db/migrations/003_audit.sql",
+        "test/billing/undo_test.dart",
+        "gateway/tests/test_corrections.py"
+      ],
+      "dependencies": [
+        "T4"
+      ],
+      "requirements": [
+        "FR-6",
+        "FR-7",
+        "NFR-7",
+        "AC-5"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "corrections",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_corrections.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:32.754Z",
+      "updated_at": "2026-12-13T14:12:32.755Z"
+    },
+    {
+      "id": "T6",
+      "outcome": "Expenses add, correct and delete in paise; day close reports sales, bill count, expenses, gross profit, margin and expected cash as an immutable snapshot.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "gateway/app/books/expenses.py",
+        "gateway/app/books/day_close.py",
+        "gateway/app/api/books.py",
+        "lib/books",
+        "lib/ui/expenses_screen.dart",
+        "lib/ui/day_close_screen.dart",
+        "gateway/app/db/migrations/004_books.sql",
+        "gateway/tests/test_books.py"
+      ],
+      "dependencies": [
+        "T4",
+        "T5"
+      ],
+      "requirements": [
+        "FR-9",
+        "FR-11"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "books",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_books.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:33.102Z",
+      "updated_at": "2026-12-13T14:12:33.103Z"
+    },
+    {
+      "id": "T7",
+      "outcome": "Credit sales, pending udhaar and whole or partial settlement keep the ledger balanced, and day close includes pending udhaar and expected cash to the paise.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "gateway/app/books/udhaar.py",
+        "gateway/app/books/ledger.py",
+        "gateway/app/books/day_close.py",
+        "gateway/app/api/books.py",
+        "lib/books/udhaar.dart",
+        "lib/ui/udhaar",
+        "gateway/app/db/migrations/005_udhaar.sql",
+        "gateway/tests/test_day_close.py"
+      ],
+      "dependencies": [
+        "T6"
+      ],
+      "requirements": [
+        "FR-10",
+        "AC-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "dayclose",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_day_close.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:33.406Z",
+      "updated_at": "2026-12-13T14:12:33.407Z"
+    },
+    {
+      "id": "T8",
+      "outcome": "Keypad-only billing works offline, drafts survive a process kill, and ten offline bills sync exactly once with matching local and server counts.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "lib/data/local_db.dart",
+        "lib/data/draft_store.dart",
+        "lib/sync",
+        "gateway/app/sync",
+        "gateway/app/api/sync.py",
+        "gateway/app/db/migrations/006_sync.sql",
+        "test/sync",
+        "gateway/tests/test_sync.py"
+      ],
+      "dependencies": [
+        "T4"
+      ],
+      "requirements": [
+        "FR-12",
+        "NFR-5",
+        "AC-6"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "sync",
+          "kind": "command",
+          "command": "flutter test test/sync",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "idempotency",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_sync.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:33.717Z",
+      "updated_at": "2026-12-13T14:12:33.718Z"
+    },
+    {
+      "id": "T9",
+      "outcome": "Checkout shows the shop static UPI QR and shares a committed bill as WhatsApp text with shop name, bill number, date, lines and exact total, with no payment claim.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "lib/features/share",
+        "lib/ui/share_sheet.dart",
+        "assets/upi",
+        "test/share"
+      ],
+      "dependencies": [
+        "T3",
+        "T4"
+      ],
+      "requirements": [
+        "FR-15",
+        "FR-16",
+        "AC-11",
+        "AC-12"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "share",
+          "kind": "command",
+          "command": "flutter test test/share",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:34.014Z",
+      "updated_at": "2026-12-13T14:12:34.015Z"
+    },
+    {
+      "id": "T10",
+      "outcome": "Per-utterance Marathi or Hindi detection with same-language replies and mid-conversation switching; the same ten-item basket in mr, hi and mixed yields one total.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "gateway/app/voice/language.py",
+        "gateway/app/voice/tts.py",
+        "gateway/app/nlu/parser.py",
+        "lib/voice/language_state.dart",
+        "eval/cases/basket_3langs.json",
+        "test/eval/basket_3langs_test.dart",
+        "gateway/tests/test_language.py"
+      ],
+      "dependencies": [
+        "T2",
+        "T3"
+      ],
+      "requirements": [
+        "FR-13",
+        "AC-9"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "language",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_language.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "basket",
+          "kind": "command",
+          "command": "flutter test test/eval/basket_3langs_test.dart",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:34.310Z",
+      "updated_at": "2026-12-13T14:12:34.311Z"
+    },
+    {
+      "id": "T11",
+      "outcome": "Phone OTP sign-in, device PIN and a counter role that bills but cannot change prices or settings; cross-shop reads return 404 and transport is TLS-only.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "gateway/app/auth",
+        "gateway/app/api/auth.py",
+        "gateway/app/middleware",
+        "gateway/app/db/migrations/007_auth.sql",
+        "lib/auth",
+        "lib/ui/login_screen.dart",
+        "lib/ui/pin_screen.dart",
+        "lib/ui/settings_screen.dart",
+        "gateway/tests/test_auth.py"
+      ],
+      "dependencies": [
+        "T1",
+        "T3",
+        "T4"
+      ],
+      "requirements": [
+        "FR-14",
+        "NFR-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "auth",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_auth.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:34.605Z",
+      "updated_at": "2026-12-13T14:12:34.606Z"
+    },
+    {
+      "id": "T12",
+      "outcome": "Golden suite reaches 98 percent exact paise totals, 50 device turns stay within 1.5 s p50 and 2.5 s p95, cost per bill is 0.50 rupees or less, and 20 live audio bills are recorded.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "eval",
+        "integration_test/latency_test.dart",
+        "gateway/app/platform/usage.py",
+        "docs/eval/latest.md"
+      ],
+      "dependencies": [
+        "T0",
+        "T2",
+        "T3",
+        "T10"
+      ],
+      "requirements": [
+        "NFR-1",
+        "NFR-2",
+        "NFR-8",
+        "AC-1",
+        "AC-4"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "accuracy",
+          "kind": "command",
+          "command": "flutter test test/eval/golden_suite_test.dart",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "latency",
+          "kind": "command",
+          "command": "flutter drive --target=integration_test/latency_test.dart",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:34.911Z",
+      "updated_at": "2026-12-13T14:12:34.912Z"
+    },
+    {
+      "id": "T13",
+      "outcome": "Release APK at or under 30 MB runs on Android 8 with 2 GB RAM, a 100-bill soak is 99.5 percent crash-free, and committed bills survive a forced kill.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [
+        "android/app/build.gradle",
+        "tools/apk_budget.ps1",
+        "integration_test/soak_test.dart",
+        "gateway/app/platform/crash.py",
+        "docs/release/checklist.md"
+      ],
+      "dependencies": [
+        "T8",
+        "T12"
+      ],
+      "requirements": [
+        "NFR-4",
+        "NFR-7",
+        "AC-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "apk",
+          "kind": "command",
+          "command": "powershell -File tools/apk_budget.ps1",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "soak",
+          "kind": "command",
+          "command": "flutter drive --target=integration_test/soak_test.dart",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:35.221Z",
+      "updated_at": "2026-12-13T14:12:35.222Z"
+    },
+    {
+      "id": "T14",
+      "outcome": "Consent precedes the first bill, audio older than 30 days is deleted, transcripts and books are encrypted at rest in India, and export and delete paths work.",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "gateway/app/privacy",
+        "jobs/retention_job.py",
+        "gateway/app/db/migrations/008_consent.sql",
+        "lib/ui/consent_screen.dart",
+        "gateway/tests/test_privacy.py",
+        "docs/privacy/dpdp.md"
+      ],
+      "dependencies": [
+        "T4",
+        "T11"
+      ],
+      "requirements": [
+        "NFR-6"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "privacy",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_privacy.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-13T14:12:35.529Z",
+      "updated_at": "2026-12-13T14:12:35.530Z"
     }
   ],
   "learning_proposals": [],
@@ -241,9 +1136,9 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T12:36:10.135Z",
+    "at": "2026-12-12T12:44:31.512Z",
     "revision": {
-      "commit": "b3c5fab342f13b946ec90acf3c0e965e6a33096c",
+      "commit": "a110e7d9af04f3daf67994b2d4d5cfd4bbe4e22d",
       "dirty": false,
       "source_hash": "6ee3c8f02dde204ad9cfd5492e76adf8fcdc100d80c0cdac11410eca48d5b905"
     },

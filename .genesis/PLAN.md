@@ -8,5 +8,123 @@
 
 ## Tasks
 
-- No implementation tasks yet.
+### T0 — A consented mini evidence set exists: 20 golden bills with hand-computed paise totals, about 50 Marathi and Hindi utterances, and a baseline accuracy report.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: NFR-2, AC-1
+- scope: eval/cases/golden, eval/cases/audio, eval/tests, eval/baseline.md, eval/consent.md
+- gates: evidence: uv run --with pytest pytest eval/tests/test_evidence.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T1 — Flutter app and FastAPI gateway build in CI; one Dart money engine is bound to shared paise fixtures; the NLU schema rejects any price, total or profit field.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: FR-2, AC-3
+- scope: pubspec.yaml, analysis_options.yaml, .github/workflows/ci.yml, lib/core/money.dart, lib/core/pricing.dart, lib/core/units.dart, contracts/pricing_cases.json, contracts/nlu_result.schema.json, gateway/pyproject.toml, gateway/app/nlu/schema.py, test/core, gateway/tests/test_contracts.py
+- gates: money: flutter test test/core, schema: uv run --project gateway pytest gateway/tests/test_contracts.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T2 — Hold-to-talk reaches the gateway, returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: FR-1, FR-2
+- scope: lib/voice, lib/ui/voice_screen.dart, lib/catalog, gateway/app/main.py, gateway/app/voice, gateway/app/api/voice_ws.py, gateway/app/nlu/parser.py, eval/cases/skeleton_20.json, test/voice, test/eval/skeleton_20_test.dart, gateway/tests/test_parser_golden.py
+- gates: pipeline: flutter test test/eval/skeleton_20_test.dart, parser: uv run --project gateway pytest gateway/tests/test_parser_golden.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T3 — Onboarding saves shop name and language, seeds 20 starter items and adds, edits or deactivates items and aliases in all three pricing modes with an above-MRP warning.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: FR-3, FR-4, FR-14, NFR-3, AC-2
+- scope: gateway/app/api/items.py, gateway/app/db/migrations/001_items.sql, gateway/app/catalog/repository.py, lib/catalog, lib/data/item_store.dart, lib/ui/onboarding, lib/ui/price_book_screen.dart, test/catalog, gateway/tests/test_catalog.py
+- gates: catalog: flutter test test/catalog, items: uv run --project gateway pytest gateway/tests/test_catalog.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T4 — The app reads back lines and total, commits on haan or sahi hai, corrects on nahi or galat, repeats once on silence, and stores immutable, date-listed bills labelled bill or estimate with no GST fields.
+
+- state/risk: queued / high
+- requirements: FR-5, FR-8, AC-10
+- scope: lib/billing, lib/ui/bill_review.dart, lib/ui/bill_history.dart, lib/ui/bill_detail.dart, gateway/app/api/bills.py, gateway/app/billing, gateway/app/db/migrations/002_bills.sql, test/billing, gateway/tests/test_billing.py
+- gates: billing: uv run --project gateway pytest gateway/tests/test_billing.py, app: flutter test test/billing, independent-review: pending
+- next: Run the task pre-flight.
+
+### T5 — Quantity change, remove-last and cancel recompute the draft; a 30-second undo voids with an audit entry; later voids require a reason; no delete path exists.
+
+- state/risk: queued / high
+- requirements: FR-6, FR-7, NFR-7, AC-5
+- scope: lib/billing/draft.dart, lib/ui/bill_detail.dart, gateway/app/billing, gateway/app/db/migrations/003_audit.sql, test/billing/undo_test.dart, gateway/tests/test_corrections.py
+- gates: corrections: uv run --project gateway pytest gateway/tests/test_corrections.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T6 — Expenses add, correct and delete in paise; day close reports sales, bill count, expenses, gross profit, margin and expected cash as an immutable snapshot.
+
+- state/risk: queued / high
+- requirements: FR-9, FR-11
+- scope: gateway/app/books/expenses.py, gateway/app/books/day_close.py, gateway/app/api/books.py, lib/books, lib/ui/expenses_screen.dart, lib/ui/day_close_screen.dart, gateway/app/db/migrations/004_books.sql, gateway/tests/test_books.py
+- gates: books: uv run --project gateway pytest gateway/tests/test_books.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T7 — Credit sales, pending udhaar and whole or partial settlement keep the ledger balanced, and day close includes pending udhaar and expected cash to the paise.
+
+- state/risk: queued / high
+- requirements: FR-10, AC-7
+- scope: gateway/app/books/udhaar.py, gateway/app/books/ledger.py, gateway/app/books/day_close.py, gateway/app/api/books.py, lib/books/udhaar.dart, lib/ui/udhaar, gateway/app/db/migrations/005_udhaar.sql, gateway/tests/test_day_close.py
+- gates: dayclose: uv run --project gateway pytest gateway/tests/test_day_close.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T8 — Keypad-only billing works offline, drafts survive a process kill, and ten offline bills sync exactly once with matching local and server counts.
+
+- state/risk: queued / high
+- requirements: FR-12, NFR-5, AC-6
+- scope: lib/data/local_db.dart, lib/data/draft_store.dart, lib/sync, gateway/app/sync, gateway/app/api/sync.py, gateway/app/db/migrations/006_sync.sql, test/sync, gateway/tests/test_sync.py
+- gates: sync: flutter test test/sync, idempotency: uv run --project gateway pytest gateway/tests/test_sync.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T9 — Checkout shows the shop static UPI QR and shares a committed bill as WhatsApp text with shop name, bill number, date, lines and exact total, with no payment claim.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: FR-15, FR-16, AC-11, AC-12
+- scope: lib/features/share, lib/ui/share_sheet.dart, assets/upi, test/share
+- gates: share: flutter test test/share, independent-review: pending
+- next: Run the task pre-flight.
+
+### T10 — Per-utterance Marathi or Hindi detection with same-language replies and mid-conversation switching; the same ten-item basket in mr, hi and mixed yields one total.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: FR-13, AC-9
+- scope: gateway/app/voice/language.py, gateway/app/voice/tts.py, gateway/app/nlu/parser.py, lib/voice/language_state.dart, eval/cases/basket_3langs.json, test/eval/basket_3langs_test.dart, gateway/tests/test_language.py
+- gates: language: uv run --project gateway pytest gateway/tests/test_language.py, basket: flutter test test/eval/basket_3langs_test.dart, independent-review: pending
+- next: Run the task pre-flight.
+
+### T11 — Phone OTP sign-in, device PIN and a counter role that bills but cannot change prices or settings; cross-shop reads return 404 and transport is TLS-only.
+
+- state/risk: queued / high
+- requirements: FR-14, NFR-7
+- scope: gateway/app/auth, gateway/app/api/auth.py, gateway/app/middleware, gateway/app/db/migrations/007_auth.sql, lib/auth, lib/ui/login_screen.dart, lib/ui/pin_screen.dart, lib/ui/settings_screen.dart, gateway/tests/test_auth.py
+- gates: auth: uv run --project gateway pytest gateway/tests/test_auth.py, independent-review: pending
+- next: Run the task pre-flight.
+
+### T12 — Golden suite reaches 98 percent exact paise totals, 50 device turns stay within 1.5 s p50 and 2.5 s p95, cost per bill is 0.50 rupees or less, and 20 live audio bills are recorded.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: NFR-1, NFR-2, NFR-8, AC-1, AC-4
+- scope: eval, integration_test/latency_test.dart, gateway/app/platform/usage.py, docs/eval/latest.md
+- gates: accuracy: flutter test test/eval/golden_suite_test.dart, latency: flutter drive --target=integration_test/latency_test.dart, independent-review: pending
+- next: Run the task pre-flight.
+
+### T13 — Release APK at or under 30 MB runs on Android 8 with 2 GB RAM, a 100-bill soak is 99.5 percent crash-free, and committed bills survive a forced kill.
+
+- state/risk: queued / medium (independent review may be a recorded model review)
+- requirements: NFR-4, NFR-7, AC-8
+- scope: android/app/build.gradle, tools/apk_budget.ps1, integration_test/soak_test.dart, gateway/app/platform/crash.py, docs/release/checklist.md
+- gates: apk: powershell -File tools/apk_budget.ps1, soak: flutter drive --target=integration_test/soak_test.dart, independent-review: pending
+- next: Run the task pre-flight.
+
+### T14 — Consent precedes the first bill, audio older than 30 days is deleted, transcripts and books are encrypted at rest in India, and export and delete paths work.
+
+- state/risk: queued / high
+- requirements: NFR-6
+- scope: gateway/app/privacy, jobs/retention_job.py, gateway/app/db/migrations/008_consent.sql, lib/ui/consent_screen.dart, gateway/tests/test_privacy.py, docs/privacy/dpdp.md
+- gates: privacy: uv run --project gateway pytest gateway/tests/test_privacy.py, independent-review: pending
+- next: Run the task pre-flight.
 
