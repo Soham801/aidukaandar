@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "id": "loose_kg_whole",
+      "mode": "loose_rate",
+      "unitPricePaise": 5000,
+      "rateUnit": "kg",
+      "qtyMilli": 2000,
+      "qtyUnit": "kg",
+      "mrpPaise": null,
+      "expectedLinePaise": 10000,
+      "expectedWarning": false
+    },
+    {
+      "id": "loose_kg_fraction",
+      "mode": "loose_rate",
+      "unitPricePaise": 5000,
+      "rateUnit": "kg",
+      "qtyMilli": 250,
+      "qtyUnit": "kg",
+      "mrpPaise": null,
+      "expectedLinePaise": 1250,
+      "expectedWarning": false
+    },
+    {
+      "id": "loose_grams",
+      "mode": "loose_rate",
+      "unitPricePaise": 5000,
+      "rateUnit": "kg",
+      "qtyMilli": 250000,
+      "qtyUnit": "g",
+      "mrpPaise": null,
+      "expectedLinePaise": 1250,
+      "expectedWarning": false
+    },
+    {
+      "id": "loose_ml",
+      "mode": "loose_rate",
+      "unitPricePaise": 4500,
+      "rateUnit": "litre",
+      "qtyMilli": 750000,
+      "qtyUnit": "ml",
+      "mrpPaise": null,
+      "expectedLinePaise": 3375,
+      "expectedWarning": false
+    },
+    {
+      "id": "half_up_tie",
+      "mode": "loose_rate",
+      "unitPricePaise": 1001,
+      "rateUnit": "kg",
+      "qtyMilli": 500000,
+      "qtyUnit": "g",
+      "mrpPaise": null,
+      "expectedLinePaise": 501,
+      "expectedWarning": false
+    },
+    {
+      "id": "round_down_below_half",
+      "mode": "loose_rate",
+      "unitPricePaise": 3333,
+      "rateUnit": "kg",
+      "qtyMilli": 250,
+      "qtyUnit": "kg",
+      "mrpPaise": null,
+      "expectedLinePaise": 833,
+      "expectedWarning": false
+    },
+    {
+      "id": "dozen_to_pieces",
+      "mode": "loose_rate",
+      "unitPricePaise": 1200,
+      "rateUnit": "dozen",
+      "qtyMilli": 6000,
+      "qtyUnit": "piece",
+      "mrpPaise": null,
+      "expectedLinePaise": 600,
+      "expectedWarning": false
+    },
+    {
+      "id": "packed_mrp_at_mrp",
+      "mode": "packed_mrp",
+      "unitPricePaise": 2000,
+      "rateUnit": "packet",
+      "qtyMilli": 2000,
+      "qtyUnit": "packet",
+      "mrpPaise": 2000,
+      "expectedLinePaise": 4000,
+      "expectedWarning": false
+    },
+    {
+      "id": "packed_mrp_above_mrp",
+      "mode": "packed_mrp",
+      "unitPricePaise": 2200,
+      "rateUnit": "packet",
+      "qtyMilli": 1000,
+      "qtyUnit": "packet",
+      "mrpPaise": 2000,
+      "expectedLinePaise": 2200,
+      "expectedWarning": true
+    },
+    {
+      "id": "packed_shop_below_mrp",
+      "mode": "packed_shop_price",
+      "unitPricePaise": 1800,
+      "rateUnit": "packet",
+      "qtyMilli": 1000,
+      "qtyUnit": "packet",
+      "mrpPaise": 2000,
+      "expectedLinePaise": 1800,
+      "expectedWarning": false
+    },
+    {
+      "id": "packed_shop_above_mrp",
+      "mode": "packed_shop_price",
+      "unitPricePaise": 2100,
+      "rateUnit": "packet",
+      "qtyMilli": 1000,
+      "qtyUnit": "packet",
+      "mrpPaise": 2000,
+      "expectedLinePaise": 2100,
+      "expectedWarning": true
+    },
+    {
+      "id": "piece_count",
+      "mode": "loose_rate",
+      "unitPricePaise": 500,
+      "rateUnit": "piece",
+      "qtyMilli": 3000,
+      "qtyUnit": "piece",
+      "mrpPaise": null,
+      "expectedLinePaise": 1500,
+      "expectedWarning": false
+    }
+  ],
+  "bills": [
+    {
+      "id": "sugar_and_coffee",
+      "lines": [
+        {
+          "mode": "loose_rate",
+          "unitPricePaise": 5000,
+          "rateUnit": "kg",
+          "qtyMilli": 2000,
+          "qtyUnit": "kg",
+          "mrpPaise": null
+        },
+        {
+          "mode": "packed_mrp",
+          "unitPricePaise": 2000,
+          "rateUnit": "packet",
+          "qtyMilli": 3000,
+          "qtyUnit": "packet",
+          "mrpPaise": 2000
+        }
+      ],
+      "expectedTotalPaise": 16000,
+      "expectedWarning": false
+    }
+  ]
+}

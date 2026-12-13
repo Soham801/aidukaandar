@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aidukaandar.local/contracts/nlu_result.schema.json",
+  "title": "NLU result",
+  "description": "Strict parser output. It may name items and spoken amounts, but never a price, total or profit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "language", "needs_clarification"],
+  "properties": {
+    "intent": {
+      "enum": [
+        "bill",
+        "expense",
+        "day_close",
+        "price_update",
+        "query",
+        "undo",
+        "confirm",
+        "cancel",
+        "unknown"
+      ]
+    },
+    "language": { "enum": ["mr", "hi", "en", "mixed"] },
+    "needs_clarification": { "type": "boolean" },
+    "clarification_question": {
+      "type": ["string", "null"],
+      "maxLength": 200
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["spoken_name", "quantity", "unit", "confidence"],
+        "properties": {
+          "spoken_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "multipleOf": 0.001
+          },
+          "unit": {
+            "enum": [
+              "kg",
+              "g",
+              "litre",
+              "ml",
+              "piece",
+              "packet",
+              "dozen",
+              "bundle"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "expense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "amount"],
+      "properties": {
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "amount": { "type": "integer", "exclusiveMinimum": 0 },
+        "note": { "type": ["string", "null"], "maxLength": 120 }
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["day_close", "item_price", "udhaar"] },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}
