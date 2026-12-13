@@ -28,6 +28,9 @@ extension UnitInfo on Unit {
           1,
         Unit.dozen => 12,
       };
+
+  /// Pack counts have no meaning without the item's pack size.
+  bool get isPack => this == Unit.packet || this == Unit.bundle;
 }
 
 Unit unitByName(String name) => Unit.values.firstWhere(

@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-13T14:22:39.857Z"
+    "updated_at": "2026-12-13T14:29:15.273Z"
   },
   "policy": {
     "ponytail": "full",
@@ -231,6 +231,16 @@
       "recorded_at": "2026-12-13T14:12:02.131Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-33201769",
+      "title": "Spoken amounts are parser entities",
+      "text": "The parser may carry an amount the user literally spoke, as integer paise: expense.amount today and a price-update field in T3. It never carries a computed line price, line total, bill total or profit. Bill pricing remains code-only and the model never receives prices. This keeps FR-9 and FR-4 possible without weakening FR-2.",
+      "status": "accepted",
+      "source": "SPEC.md FR-2, FR-4, FR-9, AC-3",
+      "recorded_at": "2026-12-13T14:28:52.138Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [],
@@ -354,11 +364,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T1-money-8ef4c3c4-d969-41b6-b5b1-1a3c5409767b.json",
-            "hash": "3321722e77e55857070660c7e2c1842691d9cbdb5d63fcc03dc9e12ddd3c59cf",
-            "source_hash": "cb5c1958cc213e09455b5ace9f945aaa49e8a3b041b5c6fa3da945372abd1047",
+            "path": ".genesis/evidence/T1-money-1c27dfb1-e6c4-4c8e-a8ab-3e24568b9e4c.json",
+            "hash": "0cad5164eb4287581b05ffbde43a62c25aa36b1be921ab1042f4a8abb6a924a5",
+            "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
             "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
-            "observed_at": "2026-12-13T14:22:36.760Z"
+            "observed_at": "2026-12-13T14:29:11.309Z"
           }
         },
         {
@@ -368,11 +378,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T1-schema-0d5ddeb1-668f-4a68-8245-77d08c15b55e.json",
-            "hash": "5d1cafa898ce24cee7d7e6e6081bfe3a34e80e318f67bec31d11f5cc610578ac",
-            "source_hash": "cb5c1958cc213e09455b5ace9f945aaa49e8a3b041b5c6fa3da945372abd1047",
+            "path": ".genesis/evidence/T1-schema-95f9f5ca-7dde-45cb-9526-3290804f77b8.json",
+            "hash": "d8848a144d0c9be5e31ee4499d0521f4764778b89cb73abd489c8d655c36ecba",
+            "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
             "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
-            "observed_at": "2026-12-13T14:22:39.247Z"
+            "observed_at": "2026-12-13T14:29:14.662Z"
           }
         },
         {
@@ -1203,6 +1213,54 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-13T14:22:39.247Z"
+    },
+    {
+      "id": "1c27dfb1-e6c4-4c8e-a8ab-3e24568b9e4c",
+      "task": "T1",
+      "kind": "gate",
+      "command": "flutter test test/core",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21792,
+      "child_pid": 21444,
+      "started_at": "2026-12-13T14:29:06.735Z",
+      "status": "passed",
+      "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+      "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
+      "environment": {
+        "node": "v23.11.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-13T14:29:11.309Z"
+    },
+    {
+      "id": "95f9f5ca-7dde-45cb-9526-3290804f77b8",
+      "task": "T1",
+      "kind": "gate",
+      "command": "uv run --project gateway pytest gateway/tests/test_contracts.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21792,
+      "child_pid": 20204,
+      "started_at": "2026-12-13T14:29:12.536Z",
+      "status": "passed",
+      "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+      "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
+      "environment": {
+        "node": "v23.11.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-13T14:29:14.662Z"
     }
   ],
   "authorizations": [],

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aidukaandar.local/contracts/nlu_result.schema.json",
   "title": "NLU result",
-  "description": "Strict parser output. It may name items and spoken amounts, but never a price, total or profit.",
+  "description": "Strict parser output. It may name items and spoken expense amounts, but never a price, total or profit.",
   "type": "object",
   "additionalProperties": false,
   "required": ["intent", "language", "needs_clarification"],
@@ -72,12 +72,37 @@
     },
     "query": {
       "type": "object",
-      "additionalProperties": true,
+      "additionalProperties": false,
       "required": ["type"],
       "properties": {
         "type": { "enum": ["day_close", "item_price", "udhaar"] },
-        "params": { "type": "object" }
+        "item": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customer": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "format": "date" }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["intent"],
+        "properties": { "intent": { "const": "bill" } }
+      },
+      "then": { "required": ["items"] }
+    },
+    {
+      "if": {
+        "required": ["intent"],
+        "properties": { "intent": { "const": "expense" } }
+      },
+      "then": { "required": ["expense"] }
+    },
+    {
+      "if": {
+        "required": ["intent"],
+        "properties": { "intent": { "not": { "const": "expense" } } }
+      },
+      "then": { "not": { "required": ["expense"] } }
+    }
+  ]
 }

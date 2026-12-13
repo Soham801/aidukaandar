@@ -1,8 +1,10 @@
 """Strict validation for parser output.
 
 The parser may name items, quantities and spoken expense amounts. It may never
-produce a price, a line total, a bill total or a profit, in any casing or key
-spelling. Validation is two layers: a recursive key ban, then the JSON schema.
+produce a price, a line total, a bill total or a profit. Validation is two
+layers: a recursive ban on known money key names, then a closed JSON schema.
+Every object in the schema is closed, so an unlisted key cannot carry a value
+through an open params bag.
 """
 
 from __future__ import annotations

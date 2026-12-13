@@ -102,3 +102,60 @@ def test_negative_quantity_is_rejected():
 def test_money_key_scan_reaches_every_depth():
     payload = {"a": [{"b": {"Total_Paise": 1}}]}
     assert find_money_keys(payload) == ["Total_Paise"]
+
+
+def test_query_item_reference_passes():
+    validate_nlu(
+        {
+            "intent": "query",
+            "language": "mr",
+            "needs_clarification": False,
+            "query": {"type": "item_price", "item": "sakhar"},
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        {"type": "item_price", "params": {"sakhar": {"rupees_per_kg": 50}}},
+        {"type": "item_price", "rate": 5000},
+        {"type": "day_close", "params": {}},
+    ],
+)
+def test_free_form_query_objects_are_rejected(query):
+    with pytest.raises(NluValidationError):
+        validate_nlu(
+            {
+                "intent": "query",
+                "language": "mr",
+                "needs_clarification": False,
+                "query": query,
+            }
+        )
+
+
+def test_bill_intent_requires_items():
+    with pytest.raises(NluValidationError):
+        validate_nlu(
+            {"intent": "bill", "language": "mr", "needs_clarification": False}
+        )
+
+
+def test_expense_intent_requires_expense():
+    with pytest.raises(NluValidationError):
+        validate_nlu(
+            {"intent": "expense", "language": "mr", "needs_clarification": False}
+        )
+
+
+def test_expense_amount_is_rejected_for_a_bill():
+    with pytest.raises(NluValidationError):
+        validate_nlu({**VALID_BILL, "expense": {"category": "kiraya", "amount": 8000}})
+
+
+def test_gateway_app_imports():
+    from app.main import app
+
+    assert app.title == "AIDukaandar gateway"
+

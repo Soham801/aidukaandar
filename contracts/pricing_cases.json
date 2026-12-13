@@ -131,6 +131,28 @@
       "mrpPaise": null,
       "expectedLinePaise": 1500,
       "expectedWarning": false
+    },
+    {
+      "id": "loose_ignores_mrp",
+      "mode": "loose_rate",
+      "unitPricePaise": 6000,
+      "rateUnit": "kg",
+      "qtyMilli": 1000,
+      "qtyUnit": "kg",
+      "mrpPaise": 5000,
+      "expectedLinePaise": 6000,
+      "expectedWarning": false
+    },
+    {
+      "id": "packed_shop_without_mrp",
+      "mode": "packed_shop_price",
+      "unitPricePaise": 1800,
+      "rateUnit": "packet",
+      "qtyMilli": 1000,
+      "qtyUnit": "packet",
+      "mrpPaise": null,
+      "expectedLinePaise": 1800,
+      "expectedWarning": false
     }
   ],
   "bills": [

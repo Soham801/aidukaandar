@@ -69,6 +69,13 @@ PricedLine priceLine(PriceLine line) {
       'cannot convert ${line.qtyUnit.name} to ${line.rateUnit.name}',
     );
   }
+  if (line.rateUnit != line.qtyUnit &&
+      (line.rateUnit.isPack || line.qtyUnit.isPack)) {
+    throw ArgumentError(
+      'converting ${line.qtyUnit.name} to ${line.rateUnit.name} '
+      'requires the item pack size',
+    );
+  }
   if (line.mode == PricingMode.packedMrp && line.mrpPaise == null) {
     throw ArgumentError('packed_mrp requires mrpPaise');
   }

@@ -1,0 +1,30 @@
+{
+  "task": "T1",
+  "gate": "schema",
+  "kind": "command",
+  "attempt": "95f9f5ca-7dde-45cb-9526-3290804f77b8",
+  "command": "uv run --project gateway pytest gateway/tests/test_contracts.py",
+  "started_at": "2026-12-13T14:29:12.536Z",
+  "observed_at": "2026-12-13T14:29:14.662Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0\r\nrootdir: C:\\AIDukaandar\\gateway\r\nconfigfile: pyproject.toml\r\nplugins: anyio-4.16.0\r\ncollected 20 items\r\n\r\ngateway\\tests\\test_contracts.py ....................                     [100%]\r\n\r\n============================= 20 passed in 0.49s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "a28c6adaf4ae50368bb458f61a253f68827c57ca",
+    "dirty": true
+  },
+  "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
+  "environment": {
+    "node": "v23.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "d8848a144d0c9be5e31ee4499d0521f4764778b89cb73abd489c8d655c36ecba"
+}

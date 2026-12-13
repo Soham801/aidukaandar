@@ -50,6 +50,31 @@ void main() {
     expect(priceLine(aboveMrp).mrpWarning, isTrue);
   });
 
+  test('never warns for a loose line even when an MRP is present', () {
+    const looseWithMrp = PriceLine(
+      mode: PricingMode.looseRate,
+      unitPricePaise: 6000,
+      rateUnit: Unit.kg,
+      qtyMilli: 1000,
+      qtyUnit: Unit.kg,
+      mrpPaise: 5000,
+    );
+    expect(priceLine(looseWithMrp).mrpWarning, isFalse);
+  });
+
+  test('allows packed_shop_price without an MRP', () {
+    const noMrp = PriceLine(
+      mode: PricingMode.packedShopPrice,
+      unitPricePaise: 1800,
+      rateUnit: Unit.packet,
+      qtyMilli: 1000,
+      qtyUnit: Unit.packet,
+    );
+    final priced = priceLine(noMrp);
+    expect(priced.lineTotal, const Money(1800));
+    expect(priced.mrpWarning, isFalse);
+  });
+
   test('rejects a non-positive quantity', () {
     const zero = PriceLine(
       mode: PricingMode.looseRate,
@@ -70,6 +95,26 @@ void main() {
       qtyUnit: Unit.litre,
     );
     expect(() => priceLine(wrong), throwsArgumentError);
+  });
+
+  test('refuses pack-to-piece conversion without a pack size', () {
+    const perPiece = PriceLine(
+      mode: PricingMode.looseRate,
+      unitPricePaise: 500,
+      rateUnit: Unit.piece,
+      qtyMilli: 1000,
+      qtyUnit: Unit.packet,
+    );
+    const perPacket = PriceLine(
+      mode: PricingMode.packedMrp,
+      unitPricePaise: 2000,
+      rateUnit: Unit.packet,
+      qtyMilli: 1000,
+      qtyUnit: Unit.piece,
+      mrpPaise: 2000,
+    );
+    expect(() => priceLine(perPiece), throwsArgumentError);
+    expect(() => priceLine(perPacket), throwsArgumentError);
   });
 
   test('requires an MRP for packed_mrp', () {
