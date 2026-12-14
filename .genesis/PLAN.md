@@ -26,7 +26,7 @@
 
 ### T2 — Hold-to-talk reaches the gateway through one real voice provider (ASR plus LLM, with TTS for the read-back), returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total, with per-turn latency and cost recorded.
 
-- state/risk: active / medium (independent review may be a recorded model review)
+- state/risk: paused / medium (independent review may be a recorded model review)
 - requirements: FR-1, FR-2
 - scope: lib/voice, lib/ui/voice_screen.dart, lib/catalog, gateway/app/main.py, gateway/app/voice, gateway/app/api/voice_ws.py, gateway/app/nlu/parser.py, eval/cases/skeleton_20.json, test/voice, test/eval/skeleton_20_test.dart, gateway/tests/test_parser_golden.py, docs/eval/provider.md
 - gates: pipeline: flutter test test/eval/skeleton_20_test.dart, parser: uv run --project gateway pytest gateway/tests/test_parser_golden.py, provider: uv run --project gateway pytest gateway/tests/test_provider_contract.py, independent-review: pending

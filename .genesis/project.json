@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-14T18:20:27.909Z"
+    "updated_at": "2026-12-14T18:20:40.371Z"
   },
   "policy": {
     "ponytail": "full",
@@ -24,7 +24,7 @@
   },
   "lifecycle": {
     "phase": "build",
-    "status": "active",
+    "status": "paused",
     "active_task": "T2",
     "blocker": null,
     "next_action": "Run the task pre-flight."
@@ -515,7 +515,7 @@
     {
       "id": "T2",
       "outcome": "Hold-to-talk reaches the gateway through one real voice provider (ASR plus LLM, with TTS for the read-back), returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total, with per-turn latency and cost recorded.",
-      "state": "active",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "review": "model",
@@ -1362,6 +1362,15 @@
       "reviewer": "ses_d8a3d1346ffepcp6F8EUuK4FcI",
       "scope": "T0 diff 95e8d88..bac567b: golden bills, typed utterances, validator, baseline and consent",
       "open": []
+    },
+    {
+      "id": "34d776fa-3d6d-4b9b-8115-e0c5a857639a",
+      "at": "2026-12-14T18:20:40.370Z",
+      "action": "pause",
+      "task": "T2",
+      "human": null,
+      "reason": "Holding T2 until the user gives an explicit go-ahead and merges the T0 PR",
+      "revision": null
     }
   ],
   "attempts": [
