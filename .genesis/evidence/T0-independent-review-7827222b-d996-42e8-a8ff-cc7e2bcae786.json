@@ -1,0 +1,15 @@
+{
+  "task": "T0",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "7827222b-d996-42e8-a8ff-cc7e2bcae786",
+  "reviewer": "ses_d8a3d1346ffepcp6F8EUuK4FcI",
+  "scope": "T0 diff 95e8d88..bac567b: golden bills, typed utterances, validator, baseline and consent",
+  "open": [],
+  "reason": "PASS on re-review: 10 tests pass, both quarter/half-kilo blockers fixed, allowlist and price-word guards verified against 27 mutations; 0 blockers, 0 should-fix.",
+  "observed_at": "2026-12-14T18:20:20.420Z",
+  "source_hash": "1dc2db5ae9dcc04e126a7a7d84fd70104ef1980c8d224f89eda4924cd1c574eb",
+  "config_hash": "0302a35d47ed2927fc764afc8e0f957c5a7954eb53c6d94ff5ae5ef21f48bc9e",
+  "reviewed_proofs": "f01ae81681e51515798ad531919675ecf09ec4ae62973b50c3d458d6611872da",
+  "hash": "a149f8705ddd9c8490a0b6d29433969799693ecba33f83c6f485e62aabcd0bfe"
+}

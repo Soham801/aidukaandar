@@ -1,0 +1,30 @@
+{
+  "task": "T0",
+  "gate": "evidence",
+  "kind": "command",
+  "attempt": "28169b65-a5ce-409a-91f7-642c179b2602",
+  "command": "uv run --with pytest pytest eval/tests/test_evidence.py",
+  "started_at": "2026-12-14T18:18:04.250Z",
+  "observed_at": "2026-12-14T18:18:07.151Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0\r\nrootdir: C:\\AIDukaandar\r\nplugins: anyio-4.14.1, langsmith-0.9.5\r\ncollected 10 items\r\n\r\neval\\tests\\test_evidence.py ..........                                   [100%]\r\n\r\n============================== warnings summary ===============================\r\n..\\Users\\Shubham\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\anyio\\pytest_plugin.py:14\r\n  C:\\Users\\Shubham\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\anyio\\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\r\n  The CallSpec2 alias will be removed in pytest 10.\r\n  Update imports to use CallSpec instead.\r\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\r\n    from _pytest.python import CallSpec2\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n======================== 10 passed, 1 warning in 0.03s ========================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "dd32696b8a1c4d7bc39e8946424fe88757d2f6b0",
+    "dirty": true
+  },
+  "source_hash": "1dc2db5ae9dcc04e126a7a7d84fd70104ef1980c8d224f89eda4924cd1c574eb",
+  "before_hash": "1dc2db5ae9dcc04e126a7a7d84fd70104ef1980c8d224f89eda4924cd1c574eb",
+  "config_hash": "0302a35d47ed2927fc764afc8e0f957c5a7954eb53c6d94ff5ae5ef21f48bc9e",
+  "environment": {
+    "node": "v23.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "18897c0fba2428642cd95be231973c0175fd5f38d1d033bdaf6685fbbd519557"
+}
