@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-14T14:18:15.252Z"
+    "updated_at": "2026-12-14T14:18:29.255Z"
   },
   "policy": {
     "ponytail": "full",
@@ -417,11 +417,15 @@
       ],
       "next_action": "Run the task pre-flight.",
       "blocker": null,
-      "notes": [],
+      "notes": [
+        "Scope corrected on 2026-12-14 to include gateway/app/main.py, lib/main.dart, gateway/uv.lock and pubspec.lock, which the T1 commit created but the original scope omitted."
+      ],
       "failures": [],
-      "limitations": [],
+      "limitations": [
+        "Close UI 'builds in CI' is unproven: the CI workflow has never executed because no git remote existed when T1 completed. Local gates only."
+      ],
       "created_at": "2026-12-13T14:12:31.506Z",
-      "updated_at": "2026-12-14T14:18:06.119Z",
+      "updated_at": "2026-12-14T14:18:28.604Z",
       "base_manifest": {
         ".github/workflows/ci.yml": "3ab4acf985428cfd71d4782a9d1235e44b63bae89316e96e9d04f23f5639de40",
         ".gitignore": "338ab5e327ba89ec2fedd8fc296e0386a206af5af37c34eecffc72cf304d3f5f",
@@ -1399,9 +1403,9 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T14:18:15.119Z",
+    "at": "2026-12-14T14:18:29.119Z",
     "revision": {
-      "commit": "a92885bf0b14ad586218355352c490d739003565",
+      "commit": "945d3a65250978d7ca70a01f0c6115862353a8e4",
       "dirty": true,
       "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600"
     },
