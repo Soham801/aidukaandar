@@ -41,20 +41,27 @@ DIMENSIONS = {
 PACK_UNITS = {"packet", "bundle"}
 MODES = {"loose_rate", "packed_mrp", "packed_shop_price"}
 LANGUAGES = {"mr", "hi", "mixed"}
-FORBIDDEN_KEYS = {
+GOLDEN_KEYS = {"schema_version", "currency", "money_unit", "rounding", "source", "bills"}
+BILL_KEYS = {"id", "note", "lines", "expected_total_paise"}
+UTTERANCE_KEYS = {"schema_version", "source", "languages", "reviewed_by", "utterances"}
+# Key tokens that would mean a money computation or personal data leaked into a
+# fixture. Matched as substrings so "gst_rate", "tax_paise" and "customer_name"
+# cannot slip past an exact-name check.
+FORBIDDEN_TOKENS = (
     "gst",
-    "gstin",
     "hsn",
     "tax",
-    "taxable",
-    "taxablevalue",
     "cgst",
     "sgst",
     "igst",
     "cess",
-}
+    "customer",
+    "phone",
+)
 DEVANAGARI = re.compile(r"[\u0900-\u097f]")
 LATIN = re.compile(r"[A-Za-z]")
+# A spoken price would mean the language model is being handed money.
+PRICE_WORDS = re.compile(r"(₹|रुपय|रुपए|किंमत|भाव|\bprice\b|\btotal\b)", re.IGNORECASE)
 
 
 def _load(path: Path) -> dict:
@@ -104,11 +111,21 @@ def test_golden_has_twenty_unique_bills():
     assert sorted(ids) == [f"B{n:02d}" for n in range(1, 21)]
 
 
-def test_no_gst_or_tax_fields_anywhere():
+def test_no_gst_tax_or_personal_data_fields_anywhere():
+    assert set(GOLDEN) == GOLDEN_KEYS, set(GOLDEN) ^ GOLDEN_KEYS
+    assert set(UTTERANCES) == UTTERANCE_KEYS, set(UTTERANCES) ^ UTTERANCE_KEYS
     for path, key, _ in _walk(GOLDEN):
-        assert key.lower() not in FORBIDDEN_KEYS, f"forbidden key {key} at {path}"
+        lowered = key.lower()
+        assert not any(
+            token in lowered for token in FORBIDDEN_TOKENS
+        ), f"forbidden key {key} at {path}"
     for path, key, _ in _walk(UTTERANCES):
-        assert key.lower() not in FORBIDDEN_KEYS, f"forbidden key {key} at {path}"
+        lowered = key.lower()
+        assert not any(
+            token in lowered for token in FORBIDDEN_TOKENS
+        ), f"forbidden key {key} at {path}"
+    for bill in BILLS:
+        assert set(bill) <= BILL_KEYS, f"{bill['id']} has unknown keys: {set(bill) - BILL_KEYS}"
 
 
 def test_no_floating_point_money_values():
@@ -216,12 +233,24 @@ def test_fifty_typed_utterances_cover_every_bill_and_language():
         if utterance["language"] in {"mr", "hi"}:
             assert DEVANAGARI.search(text), f"{where} must be written in Devanagari"
         else:
+            assert DEVANAGARI.search(text), f"{where} must contain Devanagari"
             assert LATIN.search(text), f"{where} must contain an English loanword"
         assert utterance["expected_bill"] in BILL_BY_ID, where
         referenced.add(utterance["expected_bill"])
 
     assert counts == {"mr": 20, "hi": 20, "mixed": 10}, counts
     assert referenced == set(BILL_BY_ID), "every bill needs at least one utterance"
+
+
+def test_utterances_do_not_state_prices_and_are_semantically_reviewed():
+    # The parser may never be handed a price, so a fixture utterance must not
+    # state one. Semantic match of quantity and item is checked by independent
+    # review, recorded in the fixture's reviewed_by field.
+    assert UTTERANCES.get("reviewed_by", "").strip()
+    for utterance in UTTERANCES["utterances"]:
+        assert not PRICE_WORDS.search(
+            utterance["text"]
+        ), f"{utterance['id']} states a price: {utterance['text']}"
 
 
 def test_evidence_notes_exist():
