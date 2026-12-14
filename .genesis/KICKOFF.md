@@ -17,10 +17,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: 65c2d50e41c77ca4f0dc7cc0e102b8508d8c7704d1a4deb0a3608c472ef2f09f. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: c99f8d6cce70b036caf83bafae14de64fe4746937594e11804c95cfe278bb785. Use --since only after receiving that full packet; kickoff is not the packet.
+- DECISION-7d72d9af: CI pins Flutter 3.35.6
 - DECISION-43ed302c: Evidence set before voice loop; T2 proves one real provider
 - DECISION-33201769: Spoken amounts are parser entities
-- DECISION-e2dcc437: Model review for medium-risk tasks
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

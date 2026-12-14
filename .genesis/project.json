@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-14T14:18:29.255Z"
+    "updated_at": "2026-12-14T18:10:04.225Z"
   },
   "policy": {
     "ponytail": "full",
@@ -251,9 +251,29 @@
       "recorded_at": "2026-12-14T14:18:14.591Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-7d72d9af",
+      "title": "CI pins Flutter 3.35.6",
+      "text": "The app job pins flutter-version 3.35.6 in .github/workflows/ci.yml instead of floating on channel stable, so CI matches the dev toolchain and cannot turn red without a code or deliberate pin change. Bump the pin in its own commit and fix any new diagnostics at that time.",
+      "status": "accepted",
+      "source": ".github/workflows/ci.yml",
+      "recorded_at": "2026-12-14T18:10:03.109Z",
+      "paths": [],
+      "tags": []
     }
   ],
-  "knowledge": [],
+  "knowledge": [
+    {
+      "id": "KNOWLEDGE-772bf9b5",
+      "title": "CI is green on pinned Flutter 3.35.6",
+      "text": "GitHub Actions run 49356469879 on master 80018b0 is green: app job (pub get, analyze, build bundle, test/core) and gateway job (pytest) both pass. The first run 49307913661 failed at flutter analyze on unpinned channel stable while the same tree analyzed clean on Flutter 3.35.6 / Dart 3.9.2 locally. Pinning the SDK resolved it, so the failure was toolchain drift, not source.",
+      "source": "https://github.com/Soham801/aidukaandar/actions/runs/49356469879",
+      "tags": [],
+      "recorded_at": "2026-12-14T18:10:02.625Z",
+      "paths": []
+    }
+  ],
   "tasks": [
     {
       "id": "SPEC-1",
@@ -418,14 +438,15 @@
       "next_action": "Run the task pre-flight.",
       "blocker": null,
       "notes": [
-        "Scope corrected on 2026-12-14 to include gateway/app/main.py, lib/main.dart, gateway/uv.lock and pubspec.lock, which the T1 commit created but the original scope omitted."
+        "Scope corrected on 2026-12-14 to include gateway/app/main.py, lib/main.dart, gateway/uv.lock and pubspec.lock, which the T1 commit created but the original scope omitted.",
+        "CI executed on 2026-12-14: run 49356469879 is green on Flutter 3.35.6, so the 'builds in CI' part of T1's outcome is now proven. The earlier CI limitation was toolchain drift, not source."
       ],
       "failures": [],
       "limitations": [
         "Close UI 'builds in CI' is unproven: the CI workflow has never executed because no git remote existed when T1 completed. Local gates only."
       ],
       "created_at": "2026-12-13T14:12:31.506Z",
-      "updated_at": "2026-12-14T14:18:28.604Z",
+      "updated_at": "2026-12-14T18:10:03.570Z",
       "base_manifest": {
         ".github/workflows/ci.yml": "3ab4acf985428cfd71d4782a9d1235e44b63bae89316e96e9d04f23f5639de40",
         ".gitignore": "338ab5e327ba89ec2fedd8fc296e0386a206af5af37c34eecffc72cf304d3f5f",
@@ -1403,11 +1424,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T14:18:29.119Z",
+    "at": "2026-12-14T18:10:04.093Z",
     "revision": {
-      "commit": "945d3a65250978d7ca70a01f0c6115862353a8e4",
+      "commit": "80018b0a49429694cbe7a2628738166382284948",
       "dirty": true,
-      "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600"
+      "source_hash": "5a9f6f24372532b865a57ab362a14058f9a42c730203b32ea968f1e2ae94f93f"
     },
     "active_task": null,
     "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: T0."
