@@ -1,0 +1,15 @@
+{
+  "task": "T1",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "99bd72fc-a018-4384-b478-70ad25b4de02",
+  "reviewer": "ses_d9036c216ffeyj5C6l7nrYi7re",
+  "scope": "T1 diff a28c6ad..a92885b: money engine, pricing fixtures, NLU schema, build checks (unchanged; scope declaration corrected)",
+  "open": [],
+  "reason": "PASS: reviewed source diff unchanged after the scope correction, and money plus schema gates re-passed on the current tree.",
+  "observed_at": "2026-12-14T14:18:04.600Z",
+  "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+  "reviewed_proofs": "911ef2e1d2f4cc5cec846930bd0ae2f0ce7feec35dd760cda7c24995230ab4ea",
+  "hash": "7679326882917f7d944928be6dd36797cb8e34d3112da568ec6221d2a7c743a0"
+}

@@ -1,6 +1,8 @@
 digraph genesis {
   rankdir=LR;
   node [shape=box,fontname="system-ui"];
-
+  "file:gateway/app/main.py" [label="gateway/app/main.py",class="file"];
+  "file:gateway/app/nlu/schema.py" [label="gateway/app/nlu/schema.py",class="file"];
+  "file:gateway/tests/test_contracts.py" [label="gateway/tests/test_contracts.py",class="file"];
 
 }

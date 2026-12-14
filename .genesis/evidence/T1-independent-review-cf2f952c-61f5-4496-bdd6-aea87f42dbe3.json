@@ -1,0 +1,15 @@
+{
+  "task": "T1",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "cf2f952c-61f5-4496-bdd6-aea87f42dbe3",
+  "reviewer": "ses_d9036c216ffeyj5C6l7nrYi7re",
+  "scope": "T1 diff a28c6ad..a92885b: money engine, pricing fixtures, NLU schema, build checks",
+  "open": [],
+  "reason": "PASS: 18 Dart tests, 20 gateway tests, analyze clean, bundle build; schema smuggling blocker closed",
+  "observed_at": "2026-12-13T14:31:13.009Z",
+  "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
+  "reviewed_proofs": "0bf13d12076931138ca5e86018f37ffc7073f3377ba64d231217a357fcbad7df",
+  "hash": "1255cd1c9c605edf0cb214fcc65eed4e361167c401f56069bfde997428a696e9"
+}

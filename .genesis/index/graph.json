@@ -1,16 +1,49 @@
 {
   "schemaVersion": 2,
   "project": "AIDukaandar",
-  "revision": "a110e7d9af04f3daf67994b2d4d5cfd4bbe4e22d",
-  "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "revision": "a92885bf0b14ad586218355352c490d739003565",
+  "sourceHash": "a2d258d85c4b2a25f1e298bd5790b68b74b3c1b2b4c589fffc4aed0e7e15d209",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
     "confidenceScale": "0..1"
   },
-  "nodes": [],
+  "nodes": [
+    {
+      "id": "file:gateway/app/main.py",
+      "type": "file",
+      "label": "gateway/app/main.py",
+      "path": "gateway/app/main.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "b0a840c786b2fa33c26e1dda04bd4985f8a04c613d22b0ff6966700a2f6fa5ee"
+    },
+    {
+      "id": "file:gateway/app/nlu/schema.py",
+      "type": "file",
+      "label": "gateway/app/nlu/schema.py",
+      "path": "gateway/app/nlu/schema.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0168608bf036e824988c65b7220d50cb08c0eed562b36892451d013a0e241e29"
+    },
+    {
+      "id": "file:gateway/tests/test_contracts.py",
+      "type": "file",
+      "label": "gateway/tests/test_contracts.py",
+      "path": "gateway/tests/test_contracts.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "850fd4fe45990988ffec74405636ee70993a0214086de42204a99aa517089498"
+    }
+  ],
   "edges": [],
-  "warnings": [],
+  "warnings": [
+    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+  ],
   "stats": {
     "unresolvedCalls": 0
   }

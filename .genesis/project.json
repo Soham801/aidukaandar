@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-13T14:29:15.273Z"
+    "updated_at": "2026-12-14T14:18:15.252Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "build",
-    "status": "active",
-    "active_task": "T1",
+    "phase": "verify",
+    "status": "ready",
+    "active_task": null,
     "blocker": null,
-    "next_action": "Run the task pre-flight."
+    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: T0."
   },
   "commands": {},
   "workflow": {
@@ -76,14 +76,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-13T14:12:38.914Z",
-      "source_hash": "b3b98d6a7ca015e9ee7b8393c20bd04bb06f36ca1b081a6916d6d562c860762c"
+      "at": "2026-12-14T14:17:11.076Z",
+      "source_hash": "4d02a66b7d65b2ab2ec0f45db81f43ec14a0e110df59bc0e2420c3360968db23"
     },
     "plan_approval": {
       "human": "Soham",
-      "reason": "Approved the 15 requirement-linked tasks; walking skeleton first",
-      "at": "2026-12-13T14:17:41.219Z",
-      "source_hash": "b3b98d6a7ca015e9ee7b8393c20bd04bb06f36ca1b081a6916d6d562c860762c"
+      "reason": "T1 scope widened to the four files its own commit created; T0 (self-recorded evidence set) now runs before T2; T2 must prove one real voice provider through a provider-contract gate.",
+      "at": "2026-12-14T14:17:17.828Z",
+      "source_hash": "4d02a66b7d65b2ab2ec0f45db81f43ec14a0e110df59bc0e2420c3360968db23"
     }
   },
   "artifacts": [
@@ -241,6 +241,16 @@
       "recorded_at": "2026-12-13T14:28:52.138Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-43ed302c",
+      "title": "Evidence set before voice loop; T2 proves one real provider",
+      "text": "The self-recorded evidence set (T0: 20 hand-computed golden bills, about 50 typed Marathi/Hindi utterances, baseline report) is completed before the voice loop (T2, which now depends on T0), so accuracy is measured against one dataset. T2 must run through one real ASR+LLM provider with TTS read-back and is proven by a provider-contract gate; per-turn latency and cost are recorded in docs/eval/provider.md. Recordings of anyone other than the builder stay out of scope until the pilot.",
+      "status": "accepted",
+      "source": "Soham decisions 2026-12-14",
+      "recorded_at": "2026-12-14T14:18:14.591Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [],
@@ -281,13 +291,14 @@
     },
     {
       "id": "T0",
-      "outcome": "A consented mini evidence set exists: 20 golden bills with hand-computed paise totals, about 50 Marathi and Hindi utterances, and a baseline accuracy report.",
+      "outcome": "A self-recorded mini evidence set exists: 20 golden bills with hand-computed paise totals, about 50 typed Marathi and Hindi utterances, and a baseline accuracy report; recordings of anyone other than the builder stay out of scope until the pilot.",
       "state": "queued",
       "risk": "medium",
       "owner": null,
       "review": "model",
       "scope": [
         "eval/cases/golden",
+        "eval/cases/text",
         "eval/cases/audio",
         "eval/tests",
         "eval/baseline.md",
@@ -330,7 +341,7 @@
     {
       "id": "T1",
       "outcome": "Flutter app and FastAPI gateway build in CI; one Dart money engine is bound to shared paise fixtures; the NLU schema rejects any price, total or profit field.",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "review": "model",
@@ -346,7 +357,11 @@
         "gateway/pyproject.toml",
         "gateway/app/nlu/schema.py",
         "test/core",
-        "gateway/tests/test_contracts.py"
+        "gateway/tests/test_contracts.py",
+        "lib/main.dart",
+        "pubspec.lock",
+        "gateway/app/main.py",
+        "gateway/uv.lock"
       ],
       "dependencies": [],
       "requirements": [
@@ -364,11 +379,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T1-money-1c27dfb1-e6c4-4c8e-a8ab-3e24568b9e4c.json",
-            "hash": "0cad5164eb4287581b05ffbde43a62c25aa36b1be921ab1042f4a8abb6a924a5",
+            "path": ".genesis/evidence/T1-money-0558ea02-57a5-4994-a07f-4cd99ed0f189.json",
+            "hash": "468328a83fe71fe1ec4d99be95f5fa56ab529b383a6e87d8655dcd8270f75cad",
             "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
-            "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
-            "observed_at": "2026-12-13T14:29:11.309Z"
+            "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+            "observed_at": "2026-12-14T14:17:52.758Z"
           }
         },
         {
@@ -378,11 +393,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T1-schema-95f9f5ca-7dde-45cb-9526-3290804f77b8.json",
-            "hash": "d8848a144d0c9be5e31ee4499d0521f4764778b89cb73abd489c8d655c36ecba",
+            "path": ".genesis/evidence/T1-schema-0c151358-99c9-4baa-a6ea-8d9401d454bb.json",
+            "hash": "1b60261989ff947f4e746ff3d18a2bc1e30102ce1ad4cbf4e6f1d29bdc1aee83",
             "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
-            "config_hash": "20b06f187ce4b01c7613bc1fe08415480098ab731e73306508fd30adc65d803d",
-            "observed_at": "2026-12-13T14:29:14.662Z"
+            "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+            "observed_at": "2026-12-14T14:17:57.737Z"
           }
         },
         {
@@ -390,8 +405,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T1-independent-review-99bd72fc-a018-4384-b478-70ad25b4de02.json",
+            "hash": "7679326882917f7d944928be6dd36797cb8e34d3112da568ec6221d2a7c743a0",
+            "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+            "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+            "observed_at": "2026-12-14T14:18:04.600Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -400,19 +421,37 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-13T14:12:31.506Z",
-      "updated_at": "2026-12-13T14:12:31.507Z",
+      "updated_at": "2026-12-14T14:18:06.119Z",
       "base_manifest": {
+        ".github/workflows/ci.yml": "3ab4acf985428cfd71d4782a9d1235e44b63bae89316e96e9d04f23f5639de40",
         ".gitignore": "338ab5e327ba89ec2fedd8fc296e0386a206af5af37c34eecffc72cf304d3f5f",
         "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
         "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
         "SPEC.md": "05cb2e15f0a891492b75834423c9f0fba49dad5df7a9cf2346629d370b928eaf",
+        "analysis_options.yaml": "08b901c15eff13b336a242742655d1e73569cc5aa7eb963e26d71a151abce3e1",
+        "contracts/nlu_result.schema.json": "7d423cdeaf8c3bc86c1a007a06733a1d429dfd936cbfa991d794c601a6e0477d",
+        "contracts/pricing_cases.json": "c3569a41dbe806c06d7df6d289bfcac2e6fae69ee0221a9c7dc99be35007c0e8",
         "docs/plan.md": "b45b09b5df4ae457f5ec9ff2141d483a83776feb7204e1686a3eeb14addeca9b",
-        "docs/spec.md": "2c64f8eaf687dba0fd9e1c2225f3234e53a90b40659397bef480a35b763f9ed2"
+        "docs/spec.md": "2c64f8eaf687dba0fd9e1c2225f3234e53a90b40659397bef480a35b763f9ed2",
+        "gateway/app/main.py": "01c18354d30c16448ff76181318bea6d3c9e9ee7202b96273b8c952412c57aee",
+        "gateway/app/nlu/schema.py": "6dd4343de71c9b8341ddc38c4337d5eafea01ce3e2815f296b2b6838b66e47c9",
+        "gateway/pyproject.toml": "ce99b40710f43f6f1ffc95ef102437858d377d1e03c50b184504cf614db73a90",
+        "gateway/tests/test_contracts.py": "578f37146ae2d26af9bc48c69c566244f6461a99bbf30ffc9e8f82aaec88443a",
+        "gateway/uv.lock": "0d062ec285a41e8d0422fce6884ae8ec35a6cc2e8d61ddeb7d2ceb3213094fb9",
+        "lib/core/money.dart": "6dd0cba2ffdfef2f957e2e5e96f70010e7ba9e3efd9233b5bbff43e61b1c4e2a",
+        "lib/core/pricing.dart": "7a15c50b4008dfd4d046d533a0c987a63dc9716145317b73b303ba685517a10f",
+        "lib/core/units.dart": "b62661f5208e4d5b27e5fc89471560abe4690db81e24c2bc8e5e9c9c14303423",
+        "lib/main.dart": "0da93fd1343fe8d311a9ae211a9998f1ce00246b171ef9357dc270756046c9db",
+        "pubspec.lock": "09aef5fbb22617a917058052643417ab2eeac35347b7a1f33b47704862e4e8da",
+        "pubspec.yaml": "9de5e4e744f60f9b493524c106d1006cdf138c67bf2c9029a9ecbd326ac67692",
+        "test/core/money_test.dart": "a412b7197c8dc6b1916f2fb3c31750fa87751feeaf0b9ab3154b967e026ee6ed",
+        "test/core/pricing_conformance_test.dart": "d786049673dd1ebd860a5bf866a188df584489db0966242416bf1486658fce56",
+        "test/core/pricing_test.dart": "505580405ce7e7ac12106af33807e90b31371f0bebcaaf5eb0b112eeddf410c9"
       }
     },
     {
       "id": "T2",
-      "outcome": "Hold-to-talk reaches the gateway, returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total.",
+      "outcome": "Hold-to-talk reaches the gateway through one real voice provider (ASR plus LLM, with TTS for the read-back), returns Marathi or Hindi entities, resolves the 20 seed items on device and shows and speaks the exact paise total, with per-turn latency and cost recorded.",
       "state": "queued",
       "risk": "medium",
       "owner": null,
@@ -428,9 +467,11 @@
         "eval/cases/skeleton_20.json",
         "test/voice",
         "test/eval/skeleton_20_test.dart",
-        "gateway/tests/test_parser_golden.py"
+        "gateway/tests/test_parser_golden.py",
+        "docs/eval/provider.md"
       ],
       "dependencies": [
+        "T0",
         "T1"
       ],
       "requirements": [
@@ -453,6 +494,14 @@
           "id": "parser",
           "kind": "command",
           "command": "uv run --project gateway pytest gateway/tests/test_parser_golden.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "provider",
+          "kind": "command",
+          "command": "uv run --project gateway pytest gateway/tests/test_provider_contract.py",
           "mandatory": true,
           "status": "pending",
           "evidence": null
@@ -1164,7 +1213,41 @@
   ],
   "learning_proposals": [],
   "cleanup_proposals": [],
-  "controls": [],
+  "controls": [
+    {
+      "id": "cf2f952c-61f5-4496-bdd6-aea87f42dbe3",
+      "at": "2026-12-13T14:31:13.009Z",
+      "action": "approve",
+      "task": "T1",
+      "human": null,
+      "reason": "PASS: 18 Dart tests, 20 gateway tests, analyze clean, bundle build; schema smuggling blocker closed",
+      "revision": null,
+      "reviewer": "ses_d9036c216ffeyj5C6l7nrYi7re",
+      "scope": "T1 diff a28c6ad..a92885b: money engine, pricing fixtures, NLU schema, build checks",
+      "open": []
+    },
+    {
+      "id": "cc880c4a-80d1-49e1-bd99-2720e3874c54",
+      "at": "2026-12-14T14:16:24.264Z",
+      "action": "requeue",
+      "task": "T1",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "99bd72fc-a018-4384-b478-70ad25b4de02",
+      "at": "2026-12-14T14:18:04.600Z",
+      "action": "approve",
+      "task": "T1",
+      "human": null,
+      "reason": "PASS: reviewed source diff unchanged after the scope correction, and money plus schema gates re-passed on the current tree.",
+      "revision": null,
+      "reviewer": "ses_d9036c216ffeyj5C6l7nrYi7re",
+      "scope": "T1 diff a28c6ad..a92885b: money engine, pricing fixtures, NLU schema, build checks (unchanged; scope declaration corrected)",
+      "open": []
+    }
+  ],
   "attempts": [
     {
       "id": "8ef4c3c4-d969-41b6-b5b1-1a3c5409767b",
@@ -1261,6 +1344,54 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-13T14:29:14.662Z"
+    },
+    {
+      "id": "0558ea02-57a5-4994-a07f-4cd99ed0f189",
+      "task": "T1",
+      "kind": "gate",
+      "command": "flutter test test/core",
+      "timeout": 600000,
+      "authorization": null,
+      "pid": 3984,
+      "child_pid": 6820,
+      "started_at": "2026-12-14T14:17:35.976Z",
+      "status": "passed",
+      "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+      "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+      "environment": {
+        "node": "v23.11.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T14:17:52.758Z"
+    },
+    {
+      "id": "0c151358-99c9-4baa-a6ea-8d9401d454bb",
+      "task": "T1",
+      "kind": "gate",
+      "command": "uv run --project gateway pytest gateway/tests/test_contracts.py",
+      "timeout": 600000,
+      "authorization": null,
+      "pid": 3984,
+      "child_pid": 4120,
+      "started_at": "2026-12-14T14:17:54.204Z",
+      "status": "passed",
+      "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+      "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+      "environment": {
+        "node": "v23.11.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T14:17:57.737Z"
     }
   ],
   "authorizations": [],
@@ -1268,14 +1399,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T12:44:31.512Z",
+    "at": "2026-12-14T14:18:15.119Z",
     "revision": {
-      "commit": "a110e7d9af04f3daf67994b2d4d5cfd4bbe4e22d",
-      "dirty": false,
-      "source_hash": "6ee3c8f02dde204ad9cfd5492e76adf8fcdc100d80c0cdac11410eca48d5b905"
+      "commit": "a92885bf0b14ad586218355352c490d739003565",
+      "dirty": true,
+      "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600"
     },
     "active_task": null,
-    "next_action": "Create requirement-linked implementation tasks with executable gates, then run genesis plan check."
+    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: T0."
   },
   "legacy": null
 }

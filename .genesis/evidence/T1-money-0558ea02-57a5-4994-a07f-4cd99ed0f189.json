@@ -1,0 +1,30 @@
+{
+  "task": "T1",
+  "gate": "money",
+  "kind": "command",
+  "attempt": "0558ea02-57a5-4994-a07f-4cd99ed0f189",
+  "command": "flutter test test/core",
+  "started_at": "2026-12-14T14:17:35.976Z",
+  "observed_at": "2026-12-14T14:17:52.758Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "00:00 +0: loading C:/AIDukaandar/test/core/money_test.dart\n00:00 +0: C:/AIDukaandar/test/core/money_test.dart: roundHalfUp rounds a tie away from zero\n00:00 +1: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +2: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +3: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +4: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +5: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +6: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every single-line pricing case matches\n00:00 +7: C:/AIDukaandar/test/core/pricing_conformance_test.dart: every bill case matches\n00:00 +8: C:/AIDukaandar/test/core/pricing_test.dart: prices a loose line from a shop rate\n00:00 +9: C:/AIDukaandar/test/core/pricing_test.dart: converts grams to kilograms\n00:00 +10: C:/AIDukaandar/test/core/pricing_test.dart: warns only when a packed item is priced above MRP\n00:00 +11: C:/AIDukaandar/test/core/pricing_test.dart: never warns for a loose line even when an MRP is present\n00:00 +12: C:/AIDukaandar/test/core/pricing_test.dart: allows packed_shop_price without an MRP\n00:00 +13: C:/AIDukaandar/test/core/pricing_test.dart: rejects a non-positive quantity\n00:00 +14: C:/AIDukaandar/test/core/pricing_test.dart: rejects mismatched dimensions\n00:00 +15: C:/AIDukaandar/test/core/pricing_test.dart: refuses pack-to-piece conversion without a pack size\n00:00 +16: C:/AIDukaandar/test/core/pricing_test.dart: requires an MRP for packed_mrp\n00:00 +17: C:/AIDukaandar/test/core/pricing_test.dart: sums a bill and refuses an empty one\n00:00 +18: All tests passed!\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "a92885bf0b14ad586218355352c490d739003565",
+    "dirty": true
+  },
+  "source_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "before_hash": "e54e95371091f40abeff8da8aa1f0733778ecdabccf1347e2403e29e72697600",
+  "config_hash": "62fb021d5532c58e3ebe69cef0091002c6ed2c8ed601393f276ecedb8752d175",
+  "environment": {
+    "node": "v23.11.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "468328a83fe71fe1ec4d99be95f5fa56ab529b383a6e87d8655dcd8270f75cad"
+}
