@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "currency": "INR",
+  "money_unit": "paise",
+  "rounding": "half_up",
+  "source": "Self-recorded by the builder (T0). Every line total and bill total was computed by hand in integer paise.",
+  "bills": [
+    {
+      "id": "B01",
+      "note": "Single loose item, fractional kilograms.",
+      "lines": [
+        {
+          "item": "Potato",
+          "mode": "loose_rate",
+          "quantity_milli": 1500,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 3000,
+          "expected_line_paise": 4500
+        }
+      ],
+      "expected_total_paise": 4500
+    },
+    {
+      "id": "B02",
+      "note": "Loose item spoken in grams against a per-kilogram rate.",
+      "lines": [
+        {
+          "item": "Chilli powder",
+          "mode": "loose_rate",
+          "quantity_milli": 100000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 60000,
+          "expected_line_paise": 6000
+        }
+      ],
+      "expected_total_paise": 6000
+    },
+    {
+      "id": "B03",
+      "note": "Loose liquid spoken in millilitres against a per-litre rate.",
+      "lines": [
+        {
+          "item": "Mustard oil",
+          "mode": "loose_rate",
+          "quantity_milli": 750000,
+          "quantity_unit": "ml",
+          "rate_unit": "litre",
+          "unit_price_paise": 18000,
+          "expected_line_paise": 13500
+        }
+      ],
+      "expected_total_paise": 13500
+    },
+    {
+      "id": "B04",
+      "note": "Two loose items, one in kilograms and one in grams.",
+      "lines": [
+        {
+          "item": "Onion",
+          "mode": "loose_rate",
+          "quantity_milli": 2000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 3500,
+          "expected_line_paise": 7000
+        },
+        {
+          "item": "Tomato",
+          "mode": "loose_rate",
+          "quantity_milli": 500000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 4000,
+          "expected_line_paise": 2000
+        }
+      ],
+      "expected_total_paise": 9000
+    },
+    {
+      "id": "B05",
+      "note": "Count item priced per piece.",
+      "lines": [
+        {
+          "item": "Eggs",
+          "mode": "loose_rate",
+          "quantity_milli": 6000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 700,
+          "expected_line_paise": 4200
+        }
+      ],
+      "expected_total_paise": 4200
+    },
+    {
+      "id": "B06",
+      "note": "Quantity spoken in dozens, rate set per piece.",
+      "lines": [
+        {
+          "item": "Banana",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "dozen",
+          "rate_unit": "piece",
+          "unit_price_paise": 500,
+          "expected_line_paise": 6000
+        }
+      ],
+      "expected_total_paise": 6000
+    },
+    {
+      "id": "B07",
+      "note": "Packed MRP item at its printed MRP.",
+      "lines": [
+        {
+          "item": "Milk",
+          "mode": "packed_mrp",
+          "quantity_milli": 2000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 2800,
+          "mrp_paise": 2800,
+          "expected_line_paise": 5600
+        }
+      ],
+      "expected_total_paise": 5600
+    },
+    {
+      "id": "B08",
+      "note": "Packed MRP item and packed shop-price item in one bill.",
+      "lines": [
+        {
+          "item": "Biscuit",
+          "mode": "packed_mrp",
+          "quantity_milli": 3000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 1000,
+          "mrp_paise": 1000,
+          "expected_line_paise": 3000
+        },
+        {
+          "item": "Soap",
+          "mode": "packed_shop_price",
+          "quantity_milli": 1000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 4200,
+          "mrp_paise": 4500,
+          "expected_line_paise": 4200
+        }
+      ],
+      "expected_total_paise": 7200
+    },
+    {
+      "id": "B09",
+      "note": "Two packed shop-price items below MRP.",
+      "lines": [
+        {
+          "item": "Tea",
+          "mode": "packed_shop_price",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 14000,
+          "mrp_paise": 15000,
+          "expected_line_paise": 14000
+        },
+        {
+          "item": "Butter",
+          "mode": "packed_shop_price",
+          "quantity_milli": 2000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 5800,
+          "mrp_paise": 6000,
+          "expected_line_paise": 11600
+        }
+      ],
+      "expected_total_paise": 25600
+    },
+    {
+      "id": "B10",
+      "note": "Half-paise tie rounded half-up: 3333 paise/kg x 1.5 kg = 4999.5 paise -> 5000.",
+      "lines": [
+        {
+          "item": "Sugar",
+          "mode": "loose_rate",
+          "quantity_milli": 1500,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 3333,
+          "expected_line_paise": 5000
+        }
+      ],
+      "expected_total_paise": 5000
+    },
+    {
+      "id": "B11",
+      "note": "Packed MRP item sold above MRP: warning expected, total still computed.",
+      "lines": [
+        {
+          "item": "Rice",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 6000,
+          "expected_line_paise": 6000
+        },
+        {
+          "item": "Chocolate",
+          "mode": "packed_mrp",
+          "quantity_milli": 1000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 5000,
+          "mrp_paise": 4500,
+          "expected_line_paise": 5000,
+          "expected_mrp_warning": true
+        }
+      ],
+      "expected_total_paise": 11000
+    },
+    {
+      "id": "B12",
+      "note": "Second above-MRP case (packed MRP sold above printed MRP) with a normal packed MRP line.",
+      "lines": [
+        {
+          "item": "Detergent",
+          "mode": "packed_mrp",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 12500,
+          "mrp_paise": 12000,
+          "expected_line_paise": 12500,
+          "expected_mrp_warning": true
+        },
+        {
+          "item": "Salt",
+          "mode": "packed_mrp",
+          "quantity_milli": 2000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 2500,
+          "mrp_paise": 2500,
+          "expected_line_paise": 5000
+        }
+      ],
+      "expected_total_paise": 17500
+    },
+    {
+      "id": "B13",
+      "note": "Five-line mixed basket.",
+      "lines": [
+        {
+          "item": "Potato",
+          "mode": "loose_rate",
+          "quantity_milli": 2000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 3000,
+          "expected_line_paise": 6000
+        },
+        {
+          "item": "Onion",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 3500,
+          "expected_line_paise": 3500
+        },
+        {
+          "item": "Tomato",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 4000,
+          "expected_line_paise": 4000
+        },
+        {
+          "item": "Rice",
+          "mode": "loose_rate",
+          "quantity_milli": 2500,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 6000,
+          "expected_line_paise": 15000
+        },
+        {
+          "item": "Toor dal",
+          "mode": "loose_rate",
+          "quantity_milli": 500000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 14000,
+          "expected_line_paise": 7000
+        }
+      ],
+      "expected_total_paise": 35500
+    },
+    {
+      "id": "B14",
+      "note": "Sub-kilogram dal and small spice amount.",
+      "lines": [
+        {
+          "item": "Toor dal",
+          "mode": "loose_rate",
+          "quantity_milli": 750000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 14000,
+          "expected_line_paise": 10500
+        },
+        {
+          "item": "Chilli powder",
+          "mode": "loose_rate",
+          "quantity_milli": 50000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 60000,
+          "expected_line_paise": 3000
+        }
+      ],
+      "expected_total_paise": 13500
+    },
+    {
+      "id": "B15",
+      "note": "Litre and kilogram lines together.",
+      "lines": [
+        {
+          "item": "Mustard oil",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "litre",
+          "rate_unit": "litre",
+          "unit_price_paise": 18000,
+          "expected_line_paise": 18000
+        },
+        {
+          "item": "Sugar",
+          "mode": "loose_rate",
+          "quantity_milli": 2000,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 4500,
+          "expected_line_paise": 9000
+        }
+      ],
+      "expected_total_paise": 27000
+    },
+    {
+      "id": "B16",
+      "note": "Discounted packet plus MRP packet.",
+      "lines": [
+        {
+          "item": "Wafers",
+          "mode": "packed_shop_price",
+          "quantity_milli": 2000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 1800,
+          "mrp_paise": 2000,
+          "expected_line_paise": 3600
+        },
+        {
+          "item": "Biscuit",
+          "mode": "packed_mrp",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 1000,
+          "mrp_paise": 1000,
+          "expected_line_paise": 1000
+        }
+      ],
+      "expected_total_paise": 4600
+    },
+    {
+      "id": "B17",
+      "note": "Thirty eggs plus one salt packet.",
+      "lines": [
+        {
+          "item": "Eggs",
+          "mode": "loose_rate",
+          "quantity_milli": 30000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 700,
+          "expected_line_paise": 21000
+        },
+        {
+          "item": "Salt",
+          "mode": "packed_mrp",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 2500,
+          "mrp_paise": 2500,
+          "expected_line_paise": 2500
+        }
+      ],
+      "expected_total_paise": 23500
+    },
+    {
+      "id": "B18",
+      "note": "Bundle-priced loose item plus two pieces at shop price.",
+      "lines": [
+        {
+          "item": "Candles",
+          "mode": "loose_rate",
+          "quantity_milli": 1000,
+          "quantity_unit": "bundle",
+          "rate_unit": "bundle",
+          "unit_price_paise": 5000,
+          "expected_line_paise": 5000
+        },
+        {
+          "item": "Soap",
+          "mode": "packed_shop_price",
+          "quantity_milli": 2000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 4200,
+          "mrp_paise": 4500,
+          "expected_line_paise": 8400
+        }
+      ],
+      "expected_total_paise": 13400
+    },
+    {
+      "id": "B19",
+      "note": "Dairy and biscuits basket.",
+      "lines": [
+        {
+          "item": "Milk",
+          "mode": "packed_mrp",
+          "quantity_milli": 3000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 2800,
+          "mrp_paise": 2800,
+          "expected_line_paise": 8400
+        },
+        {
+          "item": "Biscuit",
+          "mode": "packed_mrp",
+          "quantity_milli": 2000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 1000,
+          "mrp_paise": 1000,
+          "expected_line_paise": 2000
+        },
+        {
+          "item": "Butter",
+          "mode": "packed_shop_price",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 5800,
+          "mrp_paise": 6000,
+          "expected_line_paise": 5800
+        }
+      ],
+      "expected_total_paise": 16200
+    },
+    {
+      "id": "B20",
+      "note": "Mixed-mode five-line basket exercising every unit family.",
+      "lines": [
+        {
+          "item": "Tomato",
+          "mode": "loose_rate",
+          "quantity_milli": 250000,
+          "quantity_unit": "g",
+          "rate_unit": "kg",
+          "unit_price_paise": 4000,
+          "expected_line_paise": 1000
+        },
+        {
+          "item": "Rice",
+          "mode": "loose_rate",
+          "quantity_milli": 1500,
+          "quantity_unit": "kg",
+          "rate_unit": "kg",
+          "unit_price_paise": 6000,
+          "expected_line_paise": 9000
+        },
+        {
+          "item": "Milk",
+          "mode": "packed_mrp",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 2800,
+          "mrp_paise": 2800,
+          "expected_line_paise": 2800
+        },
+        {
+          "item": "Tea",
+          "mode": "packed_shop_price",
+          "quantity_milli": 1000,
+          "quantity_unit": "packet",
+          "rate_unit": "packet",
+          "unit_price_paise": 14000,
+          "mrp_paise": 15000,
+          "expected_line_paise": 14000
+        },
+        {
+          "item": "Eggs",
+          "mode": "loose_rate",
+          "quantity_milli": 3000,
+          "quantity_unit": "piece",
+          "rate_unit": "piece",
+          "unit_price_paise": 700,
+          "expected_line_paise": 2100
+        }
+      ],
+      "expected_total_paise": 28900
+    }
+  ]
+}
