@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "AIDukaandar",
-  "revision": "bac567b4153e3644cd954c50f4c547d476a5ddea",
-  "sourceHash": "6fd8855327361ddad50776ee7009d81fa41746baf613904f9930d45d2e4f38e9",
+  "revision": "6fecdeafb2931c9041b37860c786a9d3e439cfa8",
+  "sourceHash": "2ae57fffc63082cda37c2f3466f42ca2b923720975622f2096c2ab19a56dd711",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -17,7 +17,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "e56acb855b5867f53f304a7bb4853b67bfd59fa944c5a79aab457c3a5e1d1479"
+      "contentHash": "ac60577c85c694b3658b1ddcbd3f74840043eb857ef34789657bd7957c73dd07"
     },
     {
       "id": "file:gateway/app/main.py",

@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:22:57.387Z",
-    "updated_at": "2026-12-14T18:20:40.371Z"
+    "updated_at": "2026-12-16T10:42:37.602Z"
   },
   "policy": {
     "ponytail": "full",
@@ -1572,11 +1572,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T18:20:27.758Z",
+    "at": "2026-12-16T10:42:37.453Z",
     "revision": {
-      "commit": "bac567b4153e3644cd954c50f4c547d476a5ddea",
-      "dirty": true,
-      "source_hash": "1dc2db5ae9dcc04e126a7a7d84fd70104ef1980c8d224f89eda4924cd1c574eb"
+      "commit": "6fecdeafb2931c9041b37860c786a9d3e439cfa8",
+      "dirty": false,
+      "source_hash": "fe633ac8c97118d6efb4428e01f11678989819691d367ab715bd12d851619174"
     },
     "active_task": "T2",
     "next_action": "Run the task pre-flight."
